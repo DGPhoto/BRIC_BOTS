@@ -2,5 +2,23 @@
   "bric-reference.html": {
     "url": "https://www.bric.ku.dk/core-facilities/facs/",
     "retrieved": "2026-11-11"
+  },
+  "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf": {
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  "15-colour_New_AriaIII_config.pdf": {
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/15-colour_New_AriaIII_config.pdf"
+  },
+  "LSR_Fortesa_X20_Configuration.pdf": {
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/LSR_Fortesa_X20_Configuration.pdf"
+  },
+  "S8_configuration.pdf": {
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/S8_configuration.pdf"
+  },
+  "12_colours_celesta.pdf": {
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/12_colours_celesta.pdf"
+  },
+  "BD_FACS_Melody_8.pdf": {
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/BD_FACS_Melody_8.pdf"
   }
 }

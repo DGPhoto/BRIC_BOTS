@@ -2,5 +2,41 @@
   "bric-reference.html": {
     "url": "https://www.bric.ku.dk/core-facilities/",
     "retrieved": "2026-11-11"
+  },
+  "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf": {
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  "15-colour_New_AriaIII_config.pdf": {
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/15-colour_New_AriaIII_config.pdf"
+  },
+  "collab-agreement-bartholin-spatial-rna.docx": {
+    "url": "https://www.bric.ku.dk/core-facilities/spatial-rna-and-protein-profiling/collab-agreement-bartholin-spatial-rna.docx"
+  },
+  "LSR_Fortesa_X20_Configuration.pdf": {
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/LSR_Fortesa_X20_Configuration.pdf"
+  },
+  "S8_configuration.pdf": {
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/S8_configuration.pdf"
+  },
+  "NO_FIXATION_Nuclei_isolation_with_gradient_.pdf": {
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/neusic/NO_FIXATION_Nuclei_isolation_with_gradient_.pdf"
+  },
+  "12_colours_celesta.pdf": {
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/12_colours_celesta.pdf"
+  },
+  "CG000053_CellPrepGuide_RevC.pdf": {
+    "url": "https://assets.ctfassets.net/an68im79xiti/56DlUZEsVOWc8sSG42KQis/35cbcf6dcd4b0c0196263ee93815b0ae/CG000053_CellPrepGuide_RevC.pdf"
+  },
+  "FOR_FIXATION_Nuclei_isolation_with_gradient.pdf": {
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/neusic/FOR_FIXATION_Nuclei_isolation_with_gradient.pdf"
+  },
+  "s41467-024-52167-y.pdf": {
+    "url": "https://www.nature.com/articles/s41467-024-52167-y.pdf"
+  },
+  "LASM_ERDA_Filters.pdf": {
+    "url": "https://sid.erda.dk/share_redirect/d5ZmCU9dsa"
+  },
+  "BD_FACS_Melody_8.pdf": {
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/BD_FACS_Melody_8.pdf"
   }
 }

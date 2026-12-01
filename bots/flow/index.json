@@ -1,1 +1,175 @@
-[]
+[
+  {
+    "source": "12_colours_celesta.pdf — page 1",
+    "text": "Laser/Detector LP Filter Parameter/Conjugate \nBLUE 488 nm    \nA 670 695/40 PerCP-Cy5.5/7-ADD \nB 505 530/30 BB515/FITC/AlexaFlour488 \nC  488/10 SSC \nVIOLET 405 nm    \nA 750 780/60 BV786 \nB 690 710/50 BV711 \nC 655 670/30 BV650 \nD 595 610/20 BV605 \nE 505 525/50 BV510/V500 \nF - 450/40 BV421/V450/Pacific Blue \nYellow Green \n561 nm \n   \nA 750 780/60 PE-Cy7 \nB 635 670/30 PE-Cy5 \nC 600 610/20 PE-CF594/PE-Texas Red/PI \nD - 586/15 PE",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/12_colours_celesta.pdf"
+  },
+  {
+    "source": "15-colour_New_AriaIII_config.pdf — page 1",
+    "text": "FACS AriaIII New 15-color configuration \n \nLaser/Detector LP Filter Parameter/Conjugate \nBLUE 488nm    \nA 735 780/60 PE-Cy7 \nB 685 695/40 PerCp-Cy5.5/PE-Cy5.5 \nC 640 670/30 PerCp-Cy5/PE-Cy5 \nD 600 610/20 PE-TexasRed/PI \nE 556 585/42 PE \nF 502 530/30 FITC/GFP/Alexa Fluor 488 \nG - 488/10 SSC \nH - -  \n    \nRED 633nm    \nA 735 780/60 APC-Cy7/APC-Alexa 750 \nB 690 730/45 APC-Cy5.5/Alexa 700 \nC - 660/20 APC \n    \nVIOLET 405nm    \nA 750 780/60 BV786 \nB 690 710/60 BV711 \nC 630 655/8 BV650",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/15-colour_New_AriaIII_config.pdf"
+  },
+  {
+    "source": "15-colour_New_AriaIII_config.pdf — page 2",
+    "text": "Laser/Detector LP Filter Parameter/Conjugate \nViolet 405nm    \nD 600 616/23 BV605 \nE 502 585/42 BV570 \nF _ 450/50 BV421/DAPI/Pacific Blue \nG - _  \nH - -",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/15-colour_New_AriaIII_config.pdf"
+  },
+  {
+    "source": "BD_FACS_Melody_8.pdf — page 1",
+    "text": "BD FACS Melody 8  \nBD FACS \nMelody 8 \nColour         \nLaser/Detector LP Filter Position Parameter \nBlue 488nm         \n    488/15 C SSC \n  507 527/32 B FITC, GFP, BD Horizon Brilliant Blue 515, Alexa Fluor® 488 \n  665 700/54 A BD Horizon Brilliant Blue 700, PerCP, PerCP-Cy5.5, 7-AAD \nViolet 405nm         \n    448/45 B \nBD Horizon V450, Pacific Blue™, DAPI, BD Horizon Violet Proliferation Dye 450, BD Horizon \nFixable Viability Stain 450, BD Horizon Brilliant Violet 421 \n  500 528/45 A BD Horizon V500, BD Horizon Brilliant Violet 510, AmCyan, CFP \nYellowGreen \n562nm         \n  582 582/15 D PE/Ds Red \n  605 613/18 C PI/PE CF594/mcherry/PE Texas Red \n  665 697/58 B PECy5/PECy5.5 \n  752 783/56 A PECy7",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/BD_FACS_Melody_8.pdf"
+  },
+  {
+    "source": "BD_FACS_Melody_8.pdf — page 2",
+    "text": "BD FACS Melody \n8 Colour \nGFP/YFP         \nLaser/Detector LP Filter   Parameter \nBlue 488nm         \n    488/15 C SSC \n  507 510/10 B GFP \n  665 545/20 A YFP \nViolet 405nm         \n    448/45 B \nBD Horizon V450, Pacific Blue™, DAPI, BD Horizon Violet Proliferation Dye 450, BD Horizon Fixable \nViability Stain 450, BD Horizon Brilliant Violet 421 \n  500 528/45 A BD Horizon V500, BD Horizon Brilliant Violet 510, AmCyan, CFP \nYellowGreen 562nm         \n  582 582/15 D PE/Ds Red \n  605 613/18 C PI/PE CF594/mcherry/PE Texas Red \n  665 697/58 B PECy5/PECy5.5 \n  752 783/56 A PECy7",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/BD_FACS_Melody_8.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 1",
+    "text": "FSC-A Scaling",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 2",
+    "text": "Area and Height of FSC pulses must be \nthe same.\n45°",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 3",
+    "text": "WHY?",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 4",
+    "text": "The FSC threshold value is based on \nthe FSC pulse height. NOT area\n•The value of 5000 is not \nrelevant on the FSC-A axis \nsince FSC-A ≠ FSC-H by \ndefault",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 5",
+    "text": "WHY does FSC-A≠ FSC-H?\n•The laser is only 8 um high and the cell is \nlarger than the 8 um\n•EXCEPTION, these cells are not larger than \n8um: bacteria, yeast and RBC’s or platelets",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 6",
+    "text": "•The pulse flattens out \non top because the \ncell is larger than the \nlaser.\n•Without being fully \nilluminated the FSC-H \npulse can never reach \nits true maximum\n•FSC-A will always be \nequal to the full FSC \nvalue of the cell, \ntherefore FSC-A> FSC-\nH IF the cell is larger \nthan the laser\nsignal\ntime\nSeries1\nlaser",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 7",
+    "text": "You must multiply the FSC-A by some \nnumber less than 1 to make the FSC-A \n= FSC-H",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 8",
+    "text": "HOW?",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 9",
+    "text": "Adjust the FSC-A \nScaling number \nso the cells fall \non a 45°angle \non a FSC-A vs. \nFSC-H plot",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 10",
+    "text": "BEFORE \nFSC Area Scaling \nadjustment\nFSC Area Scaling= 0.75\nAFTER \nFSC Area Scaling \nadjustment\nFSC Area Scaling= 0.42",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 11",
+    "text": "Now the threshold value of 5000 has \nrelevance on a FSC-A vs. SSC-A plot\n= debris\nP1= live cells\n= dead cells",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf — page 12",
+    "text": "In conclusion…\n•FSC threshold is based on the FSC-H\n•Adjust the FSC-A using the FSC-A Scaling under \ncytometer window> laser tab\n•So FSC-A= FSC-H by placing the cells on a 45°\nangle on a FSC-A vs. FSC-H plot",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+  },
+  {
+    "source": "LSR_Fortesa_X20_Configuration.pdf — page 1",
+    "text": "1\nCytometer Configuration\nSoftware Version BD FACSDiva 9.0\nExport Time 11/09/20 12:00:18 PM\nUser\nCytometer LSRFortessa\nSerial Number R658226R1128\nConfiguration NameX20- 2-Blue 3-Red 6-Violet 4-Yel Gr 3-UV (658226R1)\nLaser Name Type LaserPowerDetector ArrayDetectorMirror Filter Parameter\nBLUE Custom 488 60 Octagon A 655 LP670/30 BP7-AAD/PerCP/PercpCy5.5\n524 LP542/27BP Or YFP\nB 505 LP530/30 BP FITC\n495 LP510/20 BP Or GFP\nC 488/10 BP SSC\nVIOLET Custom 405 50 Octagon A 750 LP780/60 BP BV785\nB 685 LP710/50 BP BV711\nC 635 LP670/30 BP BV650\nD 600 LP610/20 BP BV605\nE 505 LP525/50 BP BV480 or BV510\nF 431/28 BP BV421\nRED Custom 640 40 Octagon A 750 LP780/60 BPAPC-Cy7/APC-Alexa 750\nB 690 LP730/45 BPAPC-Alexa 700/Alex 700\nC 670/30 BP APC\nYELLGRN Custom 561 50 Octagon A 750 LP780/60 BP PE-Cy7\nB 635 LP670/30 BP PE-Cy5\nC 600 LP610/20 BP PE-Texas Red/PI\nD 585/15 BP PE\nUV Custom 355 15 Trigon A 685 LP740/35 BP BD Horizon BUV737\nB 450LP515/30 BP BUV496/Indo 1\nor 420LP450/50 BP Dapi/Hoest/FVS440\nC 379/28 BP Brilliant UV 395",
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/LSR_Fortesa_X20_Configuration.pdf"
+  },
+  {
+    "source": "S8_configuration.pdf — page 2",
+    "text": "Opticalconfiguration\nIntroduction\nTheBD FACSDiscover™ S8 cell sorterisavailableinthefollowingopticalconfiguration:\nConfiguration Lasers\n5laser Blue,Red,Violet,YellowGreen,andUltraviolet\nOpticalfilterlayout\nTheterm\"detector\"referstoanyofthe3differenttypesofdetectorsontheinstrument:photodiode(PD),\nphotomultipliertube(PMT),oravalanchephotodiode(APD).SeeOpticalspecifications(page370).\nThefollowingtableshowsthedefaultopticalfilterlayoutforBD FACSDiscover™ S8 cell sorter:\nDetectorName BandPassFilter\nBlue B1(500) 501/16\nB2(515) 517/16\nB3(530) 532/16\nB4(545) 547/16\nB5(575) 574/16\nB6(590) 590/16\nB7(605) 607/18\nB8(625) 625/18\nB9(655) 655/20\nB10(675) 675/20\nB11(700) 698/26\nB12(725) 724/16\nB13(750) 752/30\nB14(780) 782/30\nB15(810) 812/30\nB16(845) 844/34\nChapter2. Aboutthesystem 39\nBD Confidential Draft#16-03/09/2023",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/S8_configuration.pdf"
+  },
+  {
+    "source": "S8_configuration.pdf — page 3",
+    "text": "DetectorName BandPassFilter\nImaging FSC N/A\nSSC(Imaging) 488/15\nLightLoss(Imaging) 488/5\nImgB1(535) 534/46\nImgB2(600) 600/60\nImgB3(790) 788/225\nRed R1(655) 655/20\nR2(675) 675/20\nR3(700) 698/26\nR4(725) 724/26\nR5(750) 752/30\nR6(780) 782/30\nR7(810) 812/30\nR8(845) 844/34\n40 BDFACSDiscover™S8CellSorterwithBDCellView™ImageTechnologyUser'sGuide\nDraft#16-03/09/2023 BD Confidential",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/S8_configuration.pdf"
+  },
+  {
+    "source": "S8_configuration.pdf — page 4",
+    "text": "DetectorName BandPassFilter\nUltraviolet UV1(375) 375/20\nUV2(390) 392/14\nUV3(420) 420/20\nUV4(440) 440/20\nUV5(460) 459/18\nUV6(475) 476/18\nUV7(500) 501/16\nUV8(515) 517/16\nUV9(530) 532/16\nUV10(545) 547/16\nUV11(575) 574/16\nUV12(590) 590/16\nUV13(605) 607/18\nUV14(625) 625/18\nUV15(655) 655/20\nUV16(675) 675/20\nUV17(700) 698/26\nUV18(725) 724/26\nUV19(750) 752/30\nUV20(780) 782/30\nUV21(810) 812/30\nUV22(845) 844/24\nChapter2. Aboutthesystem 41\nBD Confidential Draft#16-03/09/2023",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/S8_configuration.pdf"
+  },
+  {
+    "source": "S8_configuration.pdf — page 5",
+    "text": "DetectorName BandPassFilter\nViolet SSC(Violet) 405/15\nLightloss(Violet) 405/5\nV1(420) 420/20\nV2(440) 440/20\nV3(460) 459/18\nV4(475) 476/16\nV5(500) 501/16\nV6(515) 517/16\nV7(530) 532/16\nV8(545) 547/16\nV9(575) 574/16\nV10(590) 590/16\nV11(605) 607/18\nV12(625) 625/18\nV13(655) 655/20\nV14(675) 675/20\nV15(700) 698/26\nV16(725) 724/26\nV17(750) 752/30\nV18(780) 782/30\nV19(810) 812/30\nV20(845) 844/34\n42 BDFACSDiscover™S8CellSorterwithBDCellView™ImageTechnologyUser'sGuide\nDraft#16-03/09/2023 BD Confidential",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/S8_configuration.pdf"
+  },
+  {
+    "source": "S8_configuration.pdf — page 6",
+    "text": "DetectorName BandPassFilter\nYellowGreen YG1(575) 574/16\nYG2(590) 590/16\nYG3(605) 607/18\nYG4(625) 625/18\nYG5(655) 655/20\nYG6(675) 675/20\nYG7(700) 698/26\nYG8(725) 724/26\nYG9(750) 752/30\nYG10(780) 782/30\nYG11(810) 812/30\nYG12(845) 844/34\nChapter2. Aboutthesystem 43\nBD Confidential Draft#16-03/09/2023",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/documents/S8_configuration.pdf"
+  },
+  {
+    "source": "bric-reference.html — document",
+    "text": "Source:\nhttps://www.bric.ku.dk/core-facilities/facs/\nFlowcytometry\nThe Flowcytometry facility at BRIC is a state-of-the-art multi-colour flowcytometry, and we serve all research groups at BRIC, Finsen Lab, Bartholin Institute and others.\nThe Flowcytometry facility at BRIC is a state-of-the-art multi-colour flow cytometry facility with  BD FACS Aria III,  BD FACS Melody, BD S8 Cell view, BD  Fortessa X20 and  BD FACS Celesta.\nIn addition to identification and isolation of various cell populations using antibodies, flowcytometry can analyze:\nCell proliferation\nCell physiological properties such as Calcium flux and pH\nDNA content and integrity, DNA base ratio\nTransfection markers such as GFP, mCherry, YFP, CFP, BFP, RFP and tdTomato\nQuantification of cytokines, gene expressions, microRNA, mRNA\nROS assay\nSulfhydrul groups/gluthathione quantification\nReceptor occupancy\nPhagocytosis\nFlowcytometry Protein Interaction Assay (FCPIA)\nThe Facility is located in lab 2-3-04 on the third floor and serves all research groups at BRIC, Finsen Lab, Bartholin Institute and others.\nService\nCell sorting into different plates (384, 96, 24, 6 well, PCR Plate, Index sorting), tubes and slides.\nFACS analysis\nAdvice and supervision of users for experiments, trouble shooting and data analysis\nMulticolour panel design\nFACS training courses, individual one-to-one training (Only BRIC users)\nInvolve in developing new protocols and techniques\nAssistance with Flowjo (An analysis software for data acquired in Flow cytometers).\nBooking procedure\nPlease contact:\nRajesh Somasundaram\n,\nrajesh.somasundaram@bric.ku.dk\nPhone: +45 3533 3177\nPricing\nAll price in DKK/hour\nAcademic\nIndustry\nConsultation\nAcademic\nAffiliation | Machine name | Autonomous | Assited | Training\nAcademic | BD Celesta | 462 | 850 | 850\n\nAffiliation | Machine name | Autonomous | Assited | Training\nAcademic | BD Fortessa | 462 | 850 | 850\n\nAffiliation | Machine name | Autonomous | Assited | Training\nAcademic | BD Aria III | 719 | 1102 |",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/",
+    "retrieved": "2026-11-11"
+  },
+  {
+    "source": "bric-reference.html — document",
+    "text": "Flow cytometers).\nBooking procedure\nPlease contact:\nRajesh Somasundaram\n,\nrajesh.somasundaram@bric.ku.dk\nPhone: +45 3533 3177\nPricing\nAll price in DKK/hour\nAcademic\nIndustry\nConsultation\nAcademic\nAffiliation | Machine name | Autonomous | Assited | Training\nAcademic | BD Celesta | 462 | 850 | 850\n\nAffiliation | Machine name | Autonomous | Assited | Training\nAcademic | BD Fortessa | 462 | 850 | 850\n\nAffiliation | Machine name | Autonomous | Assited | Training\nAcademic | BD Aria III | 719 | 1102 | 1102\n\nAffiliation | Machine name | Autonomous | Assited | Training\nAcademic | BD FACS Melody | 693 | 1081 | 1081\n\nAffiliation | Machine name | Autonomous | Assited | Training\nAcademic | BD S8 cell view | 989 | 1448 | 1448\nIndustry\nAffiliation | Machine name | All Sessions\nIndustry | BD Celesta | 1543\n\nAffiliation | Machine name | All Sessions\nIndustry | BD Fortessa | 1543\n\nAffiliation | Machine name | All Sessions\nIndustry | BD Aria III | 1984\n\nAffiliation | Machine name | All Sessions\nIndustry | BD FACS Melody | 1942\n\nAffiliation | Machine name | All Sessions\nIndustry | BD S8 cell view | 2507\nConsultation\nConsultation | \nAcademic | 1066\n\nConsultation | \nIndustry | 1904\nInstruments\nCell sorters\nBD FACS S8 Cellview\nThe BD FACSDiscover S8 Cell Sorter is a spectral flow cytometer sorter equipped with sort-capable image analysis.\nBy merging spectral flow cytometry with real-time spatial and morphological insights, it offers an extensive high-dimensional analysis.\nThis system features up to five lasers, 78 fluorescent detectors, six image detectors on the blue laser, as well as FSC and SSC detectors.\nThe BD FACSDiscover S8 Cell Sorter\nBD FACS S8 filter guide\nBD FACS Aria III\nFACS AriaIII with 3 lasers and 17-parameter high speed cell sorting\n15-color New Aria III configuration\nBD FACS Melody\nBD FACS Melody 8\nAnalysers\nBD LSR Fortessa X20\nLaser and 20 parameters.\nLSR Fortesa X20 Configuration\nBD FACS Celesta\nCelesta with 3 lasers and 12 parameter analytical flow cytometry.\nCelesta",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/",
+    "retrieved": "2026-11-11"
+  },
+  {
+    "source": "bric-reference.html — document",
+    "text": "o five lasers, 78 fluorescent detectors, six image detectors on the blue laser, as well as FSC and SSC detectors.\nThe BD FACSDiscover S8 Cell Sorter\nBD FACS S8 filter guide\nBD FACS Aria III\nFACS AriaIII with 3 lasers and 17-parameter high speed cell sorting\n15-color New Aria III configuration\nBD FACS Melody\nBD FACS Melody 8\nAnalysers\nBD LSR Fortessa X20\nLaser and 20 parameters.\nLSR Fortesa X20 Configuration\nBD FACS Celesta\nCelesta with 3 lasers and 12 parameter analytical flow cytometry.\nCelesta 12 color configuration\nOther analysers\niQue Advanced Flow Cytometry\nCapabilities\nHigh throughput Flow cytometer designed to run standard 96 or 384-well plates.\nOffering Violet (6 filters), Blue (5 filters) and Red (2 filters) laser lines.\nZERO dead volume –\nyour complete sample will be measured without worrying about dead volume losses.\nSample volumes down to 1 µl.\nApplications\nImmunology, oncology, drug discovery, vaccine development.\nScreening assays, biomarker discovery, characterizing complex cellular populations.\nVisit iQue Advanced Flow Cytometry´s website by clicking here.\nTo book iQue Advanced Flow Cytometry please fill in the Service Request Form at LASM\nPublications\nPEER-REVIEWED PUBLICATIONS\nAhsberg J, Xiao P, Okuyama K,\nSomasundaram R\n, Strid T, Qian H, Sigvardsson M. Progression of progenitor B cell leukemia is associated with alterations of the bone marrow micro-environment.\nHaematologica\n. 2019 Jul 11. pii: haematol.2018.214031. doi: 10.3324/haematol.2018.214031\nOkuyama K, Strid T, Kuruvilla J,\nSomasundaram R\n, Cristobal S, Smith E, Prasad M, Fioretos T, Lilljebjörn H, Soneji S, Lang S, Ungerbäck J, Sigvardsson M. PAX5 is part of a functional transcription factor network targeted in lymphoid leukemia. PLoS Genet. 2019 Aug 5;15(8):e1008280. doi: 10.1371/journal.pgen.1008280. eCollection 2019 Aug\nSomasundaram R\n, Ahsberg J, Okuyama K, Ungerback J, Lilljebjorn H, Fioretos T, Strid T, Sigvardsson M. 2016. Clonal conversion of B lymphoid leukemia reveals cross-line",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/",
+    "retrieved": "2026-11-11"
+  },
+  {
+    "source": "bric-reference.html — document",
+    "text": "K, Strid T, Kuruvilla J,\nSomasundaram R\n, Cristobal S, Smith E, Prasad M, Fioretos T, Lilljebjörn H, Soneji S, Lang S, Ungerbäck J, Sigvardsson M. PAX5 is part of a functional transcription factor network targeted in lymphoid leukemia. PLoS Genet. 2019 Aug 5;15(8):e1008280. doi: 10.1371/journal.pgen.1008280. eCollection 2019 Aug\nSomasundaram R\n, Ahsberg J, Okuyama K, Ungerback J, Lilljebjorn H, Fioretos T, Strid T, Sigvardsson M. 2016. Clonal conversion of B lymphoid leukemia reveals cross-lineage transferof malignant states. Genes Dev 30: 2486-99\nJensen CT, Åhsberg J, Sommarin MNE, Strid T,\nSomasundaram R\n, Okuyama K, Ungerbäck J, Kupari J, Airaksinen MS, Lang S, Bryder D, Soneji S, Karlsson G, Sigvardsson M. Dissection of progenitor compartments resolves developmental trajectories in Blymphopoiesis. J Exp Med. 2018 Jul 2;215(7):1947-1963\nHu Y, Zhang Z, Kashiwagi M, Yoshida T, Joshi I, Jena N,\nSomasundaram R\n, Emmanuel AO, Sigvardsson M, Fitamant J, El-Bardeesy N, Gounari F, Van Etten RA, Georgopoulos K. 2016. Superenhancer reprogramming drives a B-cell-epithelial transition and high-risk leukemia. Genes Dev 30: 1971-90\nSomasundaram R\n, Fernandes S, Deuring JJ, de Haar C, Kuipers EJ, Vogelaar L, Middleton FA, van der Woude CJ, Peppelenbosch MP, Kerr WG, Fuhler GM. 2017. Analysis of SHIP1 expression and activity in Crohn's disease patients. PLoS One 12: e0182308\nJensen CT, Lang S,\nSomasundaram R\n, Soneji S, Sigvardsson M. 2016. Identification of Stage-Specific Surface Markers in Early B Cell Development Provides Novel Tools for Identification of Progenitor Populations. J Immunol 197: 1937-44\nUngerback J, Ahsberg J, Strid T,\nSomasundaram R\n, Sigvardsson M. 2015. Combined heterozygous loss of Ebf1 and Pax5 allows for T-lineage conversion of B cell progenitors. J Exp Med 212: 1109-23\nPrasad MA, Ungerback J, Ahsberg J,\nSomasundaram R\n, Strid T, Larsson M, Mansson R, DePaepe A, Lilljebjorn H, Fioretos T, Hagman J, Sigvardsson M. 2015. Ebf1 heterozygosity resultsin incre",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/",
+    "retrieved": "2026-11-11"
+  },
+  {
+    "source": "bric-reference.html — document",
+    "text": "s in Early B Cell Development Provides Novel Tools for Identification of Progenitor Populations. J Immunol 197: 1937-44\nUngerback J, Ahsberg J, Strid T,\nSomasundaram R\n, Sigvardsson M. 2015. Combined heterozygous loss of Ebf1 and Pax5 allows for T-lineage conversion of B cell progenitors. J Exp Med 212: 1109-23\nPrasad MA, Ungerback J, Ahsberg J,\nSomasundaram R\n, Strid T, Larsson M, Mansson R, DePaepe A, Lilljebjorn H, Fioretos T, Hagman J, Sigvardsson M. 2015. Ebf1 heterozygosity resultsin increased DNA damage in pro-B cells and their synergistic transformation by Pax5 haploinsufficiency. Blood 125: 4052-9\nParikh K*, Zhou L*,\nSomasundaram R\n*, Fuhler GM, Deuring JJ, Blokzijl T, Regeling A, Kuipers EJ, Weersma RK, Nuij VJ, Alves M, Vogelaar L, Visser L, de Haar C, KrishnadathKK, van der Woude CJ, Dijkstra G, Faber KN, Peppelenbosch MP. 2014. Suppression of p21Rac signaling and increased innate immunity mediate remission in Crohn's disease. Sci Transl Med 6: 233ra53 * Equal contribution\nSomasundaram R*\n, Nuij VJ*, van der Woude CJ, Kuipers EJ, Peppelenbosch MP, Fuhler GM. 2013. Peripheral neutrophil functions and cell signalling in Crohn`s disease. PLoS One 8: e84521. * Equal contribution\nZhou L*,\nSomasundaram R\n*, Nederhof RF, Dijkstra G, Faber KN, Peppelenbosch MP, Fuhler GM. Impact of human granulocyte and monocyte isolation procedures on functional studies. Clin Vaccine Immunol 19: 1065-74 *Equal contribution\nYuvaraj S, Al-Lahham SH,\nSomasundaram R\n, Figaroa PA, Peppelenbosch MP, Bos NA. 2012. E. coli-produced BMP-2 as a chemopreventive strategy for colon cancer: a proof-of-concept study. Gastroenterol Res Pract 2012: 895462\nSomasundaram R\n, Deuring JJ, van der Woude CJ, Peppelenbosch MP, Fuhler GM. 2012. Linking risk conferring mutations in NCF4 to functional consequences in Crohn's disease. Gut 61: 1097; author reply -8\nHendricks J, Terpstra P, Dammers PM,\nSomasundaram R\n, Visser A, Stoel M, Bos NA, Kroese FG. 2010. Organization of the variable region of the imm",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/",
+    "retrieved": "2026-11-11"
+  },
+  {
+    "source": "bric-reference.html — document",
+    "text": "ch MP, Bos NA. 2012. E. coli-produced BMP-2 as a chemopreventive strategy for colon cancer: a proof-of-concept study. Gastroenterol Res Pract 2012: 895462\nSomasundaram R\n, Deuring JJ, van der Woude CJ, Peppelenbosch MP, Fuhler GM. 2012. Linking risk conferring mutations in NCF4 to functional consequences in Crohn's disease. Gut 61: 1097; author reply -8\nHendricks J, Terpstra P, Dammers PM,\nSomasundaram R\n, Visser A, Stoel M, Bos NA, Kroese FG. 2010. Organization of the variable region of the immunoglobulin heavy-chain gene locusof the rat. Immunogenetics 62: 479-86\nFuhler GM, Baanstra M, Chesik D,\nSomasundaram R\n, Seckinger A, Hose D, Peppelenbosch MP, Bos NA. 2010. Bone marrow stromal cell interaction reduces syndecan-1 expression and induces kinomic changes in myeloma cells. Exp Cell Res 316: 1816-28\nReview article\nSomasundaram R\n, Prasad MA, Ungerback J, Sigvardsson M. 2015. Transcription factor networks in B-cell differentiation link development to acute lymphoid leukemia. Blood 126: 144-52\nRegeling A*,\nSomasundaram R\n*\n,\nde Haar C, van der Woude CJ, Braat H, Peppelenbosch MP. 2010. Role of defective autophagia and the intestinal flora in Crohn disease. Self Nonself 1: 3237 * Indicates equal contribution\nSomasundaram R, Strid T, Sigvardsson M. Cellular plasticity in B-Cell leukemia. Cell Cycle. 2017 Mar 19;16(6):495–496.\nUseful links\nTheory about Flowcytometry\nFlow Cytometry – A Basic Introduction\nMichael G. Ormerod\nBD Biosciences\n– Flow Cytometry Web-Based Training\nBio-Rad\n- Introduction to Flow Cytometry – Basics Guide\nGuidelines\nGuidelines for the use of flow cytometry and cell sorting in immunological studies (2nd ed)\nCossarizza et al, (2019)\nBible of Flowcytometry\nPractical Flow Cytometry\nHoward Shapiro\nSpectral viewers for panel design\nSpectral viewer – Thermo Fisher\nSpectral viewer - BD Biosciences\nFlourescence spectra Analyser -  Biolegend\nFlourofinder – Search and design platform\nLearning links\nWhy antibody titration is important?\nDoublet discrimination",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/",
+    "retrieved": "2026-11-11"
+  },
+  {
+    "source": "bric-reference.html — document",
+    "text": "ad\n- Introduction to Flow Cytometry – Basics Guide\nGuidelines\nGuidelines for the use of flow cytometry and cell sorting in immunological studies (2nd ed)\nCossarizza et al, (2019)\nBible of Flowcytometry\nPractical Flow Cytometry\nHoward Shapiro\nSpectral viewers for panel design\nSpectral viewer – Thermo Fisher\nSpectral viewer - BD Biosciences\nFlourescence spectra Analyser -  Biolegend\nFlourofinder – Search and design platform\nLearning links\nWhy antibody titration is important?\nDoublet discrimination\nHow to set FSC Area scaling for doublet discrimination?\nFlowjo training tutorial\nFlowjo webinars\nfluorescent protein database\nContact\nContact\nRajesh Somasundaram\nrajesh.somasundaram@bric.ku.dk\nPhone:\n+45 35 33 31 77\nBRIC - Biotech Research & Innovation Centre\nOle Maaløesvej 5\nDK-2200 Copenhagen\nLab 2-3-04, third floor\nOffice 2-3-19",
+    "url": "https://www.bric.ku.dk/core-facilities/facs/",
+    "retrieved": "2026-11-11"
+  },
+  {
+    "source": "flow-learning.html — document",
+    "text": "BRIC Flow Cytometry — Learning Resources\nBRIC Flow Cytometry — Learning Resources\nReference material for the BRIC Core Facilities knowledge base. Each section contains standalone content and identifies its source. Instrument settings in the BRIC training PDF are examples and should be confirmed with facility staff.\nAntibody titration\nExcess antibody can increase nonspecific fluorescence and make positive and negative populations harder to distinguish. The supplier’s suggested concentration is a starting point. Compare serial dilutions under conditions representative of the actual experiment, keeping the sample, incubation and staining conditions constant across the comparison. Exclude doublets and account for dead cells, which can increase nonspecific binding.\nUse a positive and a negative population to evaluate separation. The stain index divides the difference in fluorescence between those populations by twice the standard deviation of the negative population. Plot the index against antibody concentration and select a concentration that separates the populations while keeping background low. Reassess the titration if the antibody lot, cell type or staining conditions change.\nSource:\nBio-Rad, Antibody Titration in Flow Cytometry\n.\nDoublet discrimination\nA flow cytometry event may contain more than one cell. Such events can appear positive for markers carried by different cells and distort the apparent frequency of a population. A singlet gate compares pulse measurements such as forward scatter area and height. Single cells typically form a compact band in this plot. Events with excess area for their height can lie away from that band and should be assessed as possible doublets. Pulse width can provide another view where the instrument records it. Inspect the singlet gate against the sample and instrument configuration.\nBasis: the BRIC FSC-A scaling handout below. The\nlinked video\ncould not be transcribed.\nFSC area scaling for doublet discrimination\nThe BRIC handout"
+  },
+  {
+    "source": "flow-learning.html — document",
+    "text": "as forward scatter area and height. Single cells typically form a compact band in this plot. Events with excess area for their height can lie away from that band and should be assessed as possible doublets. Pulse width can provide another view where the instrument records it. Inspect the singlet gate against the sample and instrument configuration.\nBasis: the BRIC FSC-A scaling handout below. The\nlinked video\ncould not be transcribed.\nFSC area scaling for doublet discrimination\nThe BRIC handout explains that the FSC trigger threshold in its example is based on pulse height. A threshold value shown on a height axis cannot be read directly on an area axis while the scales differ. Pulse area and height can respond differently when the cell is larger than the illuminated region. The handout illustrates adjusting the instrument’s FSC area scaling until the main cell band lies near the diagonal on an FSC-A versus FSC-H plot. Its example changes the factor from 0.75 to 0.42 and uses a threshold of 5,000 to illustrate the difference between the plots. These numbers describe the demonstration. Area scaling aligns the display, while the singlet gate selects the population used for analysis.\nSource:\nBRIC FSC Area Scaling training PDF\n.\nFlowJo tutorial — workspace, gates and statistics\nIn FlowJo v10 the Workspace contains loaded samples, population hierarchies, statistics and graphical or tabular layouts. Open a sample graph, choose the axes and define the parent gate. A child gate operates on events within its parent population. Review comparable gates across samples and check the compensation controls or the matrix assigned to the samples before interpreting multicolour results.\nTo add a statistic, select the population and choose the statistic from the workspace or graph window. Report the parent population when comparing percentages, because the denominator determines what the percentage represents. Save the workspace to retain the analysis, including gates and compensatio"
+  },
+  {
+    "source": "flow-learning.html — document",
+    "text": "ates on events within its parent population. Review comparable gates across samples and check the compensation controls or the matrix assigned to the samples before interpreting multicolour results.\nTo add a statistic, select the population and choose the statistic from the workspace or graph window. Report the parent population when comparing percentages, because the denominator determines what the percentage represents. Save the workspace to retain the analysis, including gates and compensation matrices.\nBasis:\nofficial FlowJo v10 documentation\n. The\nlinked tutorial\ncould not be transcribed.\nFlowJo webinar catalogue\nThe official catalogue distinguishes upcoming sessions from recorded material. Verified examples include an introduction to FlowJo v11, a session for v10 users moving to v11, and a v10 session on reusable workflow templates. Choose the session that matches the installed software version. The catalogue provides registration for live events and recording links for past events.\nSource:\nFlowJo webinar catalogue\n. This section describes the catalogue, without transcripts of individual webinars.\nFPbase fluorescent protein database\nFPbase supports searching by protein name, accession, DOI, organism or author. It provides protein records, a comparison table, spectral plots and references. Record fields can include excitation and emission maxima, extinction coefficient, quantum yield, brightness and pKa. The spectra viewer is useful when comparing full curves against the excitation lasers and emission filters in an instrument configuration. Peak wavelengths alone cannot show all spectral overlap.\nSources:\nFPbase\nand its\nmCherry example record\n. This section describes how to interpret the database, without mirroring its entries."
+  },
+  {
+    "source": "flow-learning.html — document",
+    "text": "excitation lasers and emission filters in an instrument configuration. Peak wavelengths alone cannot show all spectral overlap.\nSources:\nFPbase\nand its\nmCherry example record\n. This section describes how to interpret the database, without mirroring its entries."
+  }
+]
