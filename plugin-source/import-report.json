@@ -19,23 +19,17 @@
     {
       "path": "skills/core-facility-guide/references/documents/12_colours_celesta.pdf",
       "status": "included",
-      "size": 42406,
-      "sha256": "73c5435b31caaa84a00dbe7751b23aac0a00021ff3bc04e760f30dceed650fa1",
-      "url": "https://www.bric.ku.dk/core-facilities/facs/documents/12_colours_celesta.pdf"
+      "size": 42406
     },
     {
       "path": "skills/core-facility-guide/references/documents/15-colour_New_AriaIII_config.pdf",
       "status": "included",
-      "size": 47859,
-      "sha256": "f26070f8aed6ed382fd9bc35ba126cd5e6fc209ed25bff02c68a5f0ebb2674dc",
-      "url": "https://www.bric.ku.dk/core-facilities/facs/documents/15-colour_New_AriaIII_config.pdf"
+      "size": 47859
     },
     {
       "path": "skills/core-facility-guide/references/documents/BD_FACS_Melody_8.pdf",
       "status": "included",
-      "size": 678970,
-      "sha256": "dc410d36903c537d5609c2c425b42021123c224ea4f2cdb97c5f93b30e618449",
-      "url": "https://www.bric.ku.dk/core-facilities/facs/documents/BD_FACS_Melody_8.pdf"
+      "size": 678970
     },
     {
       "path": "skills/core-facility-guide/references/documents/BRIC_Core_Facilities_Original(1).html",
@@ -50,44 +44,32 @@
     {
       "path": "skills/core-facility-guide/references/documents/CG000053_CellPrepGuide_RevC.pdf",
       "status": "included",
-      "size": 2019884,
-      "sha256": "7c9e07671f4f177e4afd6c146b05d1c4aee64e7b9a9a88d4576e42b8a6f18e4f",
-      "url": "https://assets.ctfassets.net/an68im79xiti/56DlUZEsVOWc8sSG42KQis/35cbcf6dcd4b0c0196263ee93815b0ae/CG000053_CellPrepGuide_RevC.pdf"
+      "size": 2019884
     },
     {
       "path": "skills/core-facility-guide/references/documents/FOR_FIXATION_Nuclei_isolation_with_gradient.pdf",
       "status": "included",
-      "size": 514385,
-      "sha256": "65d0852068b42d638382844b69acdc0714e0515ccbe24f4ea42a0a8e5b917438",
-      "url": "https://www.bric.ku.dk/research-files/core-facilities/neusic/FOR_FIXATION_Nuclei_isolation_with_gradient.pdf"
+      "size": 514385
     },
     {
       "path": "skills/core-facility-guide/references/documents/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf",
       "status": "included",
-      "size": 5857218,
-      "sha256": "edd553f21a15fc93032a1dc3f0cfc71ad0b28ce3e18e2e3b609f02bf2a7c74ac",
-      "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+      "size": 5857218
     },
     {
       "path": "skills/core-facility-guide/references/documents/LASM_ERDA_Filters.pdf",
       "status": "included",
-      "size": 112833,
-      "sha256": "9ad9eb9a16a18260f9fb324bb708e1be93b753975be44c700ff41c8440eb3fff",
-      "url": "https://sid.erda.dk/share_redirect/d5ZmCU9dsa"
+      "size": 112833
     },
     {
       "path": "skills/core-facility-guide/references/documents/LSR_Fortesa_X20_Configuration.pdf",
       "status": "included",
-      "size": 19460,
-      "sha256": "c3b4f9a99f12fe56bfa04f8706fbe8c3ef86579137798567895abcc5e7af30ed",
-      "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/LSR_Fortesa_X20_Configuration.pdf"
+      "size": 19460
     },
     {
       "path": "skills/core-facility-guide/references/documents/NO_FIXATION_Nuclei_isolation_with_gradient_.pdf",
       "status": "included",
-      "size": 515687,
-      "sha256": "9f0cbb49966523f483be9fce13170c428229061358efce0bf8b525be5e653889",
-      "url": "https://www.bric.ku.dk/research-files/core-facilities/neusic/NO_FIXATION_Nuclei_isolation_with_gradient_.pdf"
+      "size": 515687
     },
     {
       "path": "skills/core-facility-guide/references/documents/README(2).md",
@@ -97,23 +79,17 @@
     {
       "path": "skills/core-facility-guide/references/documents/S8_configuration.pdf",
       "status": "included",
-      "size": 785382,
-      "sha256": "916f01e2c18bb5040b1d248fe38335a2eec0c6933931398fdcdd271cc757def9",
-      "url": "https://www.bric.ku.dk/core-facilities/facs/documents/S8_configuration.pdf"
+      "size": 785382
     },
     {
       "path": "skills/core-facility-guide/references/documents/collab-agreement-bartholin-spatial-rna.docx",
       "status": "included",
-      "size": 89400,
-      "sha256": "cf21876ac52200b98ecaaee93eaef5d231809a8708751f629273e7940ea5d9d2",
-      "url": "https://www.bric.ku.dk/core-facilities/spatial-rna-and-protein-profiling/collab-agreement-bartholin-spatial-rna.docx"
+      "size": 89400
     },
     {
       "path": "skills/core-facility-guide/references/documents/s41467-024-52167-y.pdf",
       "status": "included",
-      "size": 4869990,
-      "sha256": "05e7be6de61202c4169dde9b8d4f909fc25bbc8745641a1e8d281d584976c185",
-      "url": "https://www.nature.com/articles/s41467-024-52167-y.pdf"
+      "size": 4869990
     },
     {
       "path": "skills/core-facility-guide/references/lasm-source.md",
