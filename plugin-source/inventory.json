@@ -1,0 +1,108 @@
+{
+  "plugin": {
+    "name": "bric-core-facilities",
+    "version": "0.1.3"
+  },
+  "files": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "size_bytes": 1140,
+      "url": null
+    },
+    {
+      "path": "plugin.json",
+      "size_bytes": 1234,
+      "url": null
+    },
+    {
+      "path": "skills/core-facility-guide/SKILL.md",
+      "size_bytes": 9949,
+      "url": null
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/12_colours_celesta.pdf",
+      "size_bytes": 42406,
+      "url": "https://www.bric.ku.dk/core-facilities/facs/documents/12_colours_celesta.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/15-colour_New_AriaIII_config.pdf",
+      "size_bytes": 47859,
+      "url": "https://www.bric.ku.dk/core-facilities/facs/documents/15-colour_New_AriaIII_config.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/BD_FACS_Melody_8.pdf",
+      "size_bytes": 678970,
+      "url": "https://www.bric.ku.dk/core-facilities/facs/documents/BD_FACS_Melody_8.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/BRIC_Core_Facilities_Original(1).html",
+      "size_bytes": 237997,
+      "url": null
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/BRIC_Flow_Cytometry_Knowledge(2).html",
+      "size_bytes": 5978,
+      "url": null
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/CG000053_CellPrepGuide_RevC.pdf",
+      "size_bytes": 2019884,
+      "url": "https://assets.ctfassets.net/an68im79xiti/56DlUZEsVOWc8sSG42KQis/35cbcf6dcd4b0c0196263ee93815b0ae/CG000053_CellPrepGuide_RevC.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/FOR_FIXATION_Nuclei_isolation_with_gradient.pdf",
+      "size_bytes": 514385,
+      "url": "https://www.bric.ku.dk/research-files/core-facilities/neusic/FOR_FIXATION_Nuclei_isolation_with_gradient.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf",
+      "size_bytes": 5857218,
+      "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/How_to_set_FSC_Area_scaling_for_doublet_discrimination.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/LASM_ERDA_Filters.pdf",
+      "size_bytes": 112833,
+      "url": "https://sid.erda.dk/share_redirect/d5ZmCU9dsa"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/LSR_Fortesa_X20_Configuration.pdf",
+      "size_bytes": 19460,
+      "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/LSR_Fortesa_X20_Configuration.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/NO_FIXATION_Nuclei_isolation_with_gradient_.pdf",
+      "size_bytes": 515687,
+      "url": "https://www.bric.ku.dk/research-files/core-facilities/neusic/NO_FIXATION_Nuclei_isolation_with_gradient_.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/README(2).md",
+      "size_bytes": 3291,
+      "url": null
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/S8_configuration.pdf",
+      "size_bytes": 785382,
+      "url": "https://www.bric.ku.dk/core-facilities/facs/documents/S8_configuration.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/collab-agreement-bartholin-spatial-rna.docx",
+      "size_bytes": 89400,
+      "url": "https://www.bric.ku.dk/core-facilities/spatial-rna-and-protein-profiling/collab-agreement-bartholin-spatial-rna.docx"
+    },
+    {
+      "path": "skills/core-facility-guide/references/documents/s41467-024-52167-y.pdf",
+      "size_bytes": 4869990,
+      "url": "https://www.nature.com/articles/s41467-024-52167-y.pdf"
+    },
+    {
+      "path": "skills/core-facility-guide/references/lasm-source.md",
+      "size_bytes": 15289,
+      "url": null
+    },
+    {
+      "path": "skills/core-facility-guide/references/reference-index.md",
+      "size_bytes": 2296,
+      "url": null
+    }
+  ]
+}

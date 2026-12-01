@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "hpcbric@gmail.com",
+    "name": "HPC"
+  },
+  "description": "Help BRIC core facility users choose services and prepare project enquiries, grounded in supplied LASM documentation.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "defaultPrompt": [
+          "Help me choose a core facility service for my experiment.",
+          "Which LASM instrument fits my samples and readout?",
+          "Help me prepare a project enquiry for the facility."
+        ],
+        "developerName": "HPC",
+        "displayName": "BRIC Core Facilities Assistant",
+        "longDescription": "A multilingual guide for BRIC core facility users. Matches experimental needs to documented LASM instruments, gathers project requirements and prepares enquiries. Other facilities receive initial triage until their documentation is supplied. No booking, email or instrument control integration.",
+        "shortDescription": "Find services and instruments"
+      }
+    }
+  },
+  "keywords": [
+    "BRIC",
+    "core facilities",
+    "microscopy",
+    "screening",
+    "LASM"
+  ],
+  "name": "bric-core-facilities",
+  "version": "0.1.3"
+}

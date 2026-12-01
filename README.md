@@ -5,10 +5,11 @@ cartelle indipendenti. Pronto da inserire in un repository GitHub o Bitbucket.
 
 ## Stato della pubblicazione
 
-Questa versione pubblica contiene il codice e tre configurazioni di esempio.
-I documenti di conoscenza e i loro indici popolati non sono inclusi.
-Prima di attivare risposte documentali, aggiungi i documenti approvati
-alle cartelle knowledge dei bot e ricostruisci gli indici.
+Il proprietario BRIC ha autorizzato la pubblicazione dei materiali del plugin.
+La cartella `plugin-source/` conserva il sorgente della release 0.1.3.
+Il workflow Import plugin documents recupera gli allegati dalle fonti pubbliche,
+popola le knowledge base e genera gli indici. Lo stato di ogni documento è in
+`plugin-source/import-report.json`, quando il workflow ha terminato.
 
 ## Bot inclusi
 
@@ -18,7 +19,7 @@ alle cartelle knowledge dei bot e ricostruisci gli indici.
 
 I tre bot sono pubblici. Le cartelle knowledge sono predisposte per i documenti di ogni bot.
 I file sources.json indicano le pagine di riferimento del materiale BRIC.
-Gli indici iniziali sono vuoti.
+Gli indici vengono ricostruiti dall'importazione. Controlla il relativo report.
 
 ## Requisiti
 
@@ -107,7 +108,7 @@ Per separazione amministrativa completa usa deployment/database distinti.
 
 ## Deploy su Vercel
 
-1. Carica questa cartella come radice di un repository privato.
+1. Usa questa cartella come radice del progetto Git.
 2. Importa il repository in Vercel. Framework preset: Other.
 3. Mantieni il build command `python scripts/bots.py index --all`.
 4. Collega un database PostgreSQL persistente. Configura DATABASE_URL con

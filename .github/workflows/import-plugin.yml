@@ -1,0 +1,34 @@
+name: Import plugin documents
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/import_plugin.py
+      - .github/workflows/import-plugin.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: plugin-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python scripts/import_plugin.py
+      - name: Save imported documents and indexes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add plugin-source bots
+          if ! git diff --cached --quiet; then
+            git commit -m 'Import approved public plugin documents and populate indexes'
+            git push origin HEAD:main
+          fi
+      - run: python -m pytest -q
