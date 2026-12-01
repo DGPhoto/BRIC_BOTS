@@ -1,0 +1,11 @@
+{
+  "name": "LASM",
+  "description": "Plan screening, automation and microscopy projects.",
+  "scope": "BRIC LASM microscopy, screening, liquid handling, plate readers, experiment planning and analysis.",
+  "access": "public",
+  "prompts": [
+    "Which confocal microscope can I use?",
+    "How can I automate an assay?"
+  ],
+  "daily_requests": 100
+}

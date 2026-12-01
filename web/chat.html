@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRIC assistant</title>
+<script src="https://cdn.platform.openai.com/deployments/chatkit/chatkit.js" async></script>
+<style>*{box-sizing:border-box}body{margin:0;color:#222b32;font:16px/1.5 system-ui,sans-serif;background:#f5f7f8}header{padding:16px 24px;background:white;border-bottom:1px solid #d5dde2}header a{color:#9c253e}h1{font-size:22px;margin:6px 0}main{max-width:1050px;margin:auto;padding:16px}#status{color:#52616c}openai-chatkit{display:block;height:calc(100dvh - 200px);min-height:400px;border:1px solid #d5dde2;border-radius:12px;background:white}form{background:white;padding:24px;border-radius:12px}input,button{padding:10px;font:inherit}button{background:#9c253e;border:0;color:white;border-radius:6px;cursor:pointer}footer{font-size:13px;color:#52616c;padding-top:10px}[hidden]{display:none!important}</style></head>
+<body><header><a href="/">All assistants</a><h1 id="name">BRIC assistant</h1></header><main><p id="status" role="status">Connecting…</p>
+<form id="login" hidden><label>Access key <input id="key" type="password" autocomplete="current-password" required></label> <button>Continue</button></form>
+<openai-chatkit id="chat" hidden></openai-chatkit><footer>Check experiment requirements and current prices with the facility. Please avoid personal or sensitive research data.</footer></main>
+<script>
+const botId=location.pathname.split('/').filter(Boolean).at(-1);
+const base='/api/bots/'+encodeURIComponent(botId);
+const status=document.querySelector('#status'),login=document.querySelector('#login'),chat=document.querySelector('#chat');
+let bot;
+async function connect(accessKey){
+ const res=await fetch(base+'/session',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:accessKey})});
+ if(!res.ok){status.textContent=res.status===401?'Enter a valid access key.':'Unable to start a session. Check the server configuration.';return;}
+ login.hidden=true;
+ if(!bot.domainKey){status.textContent='ChatKit domain registration is required. Set CHATKIT_DOMAIN_KEY on the server.';return;}
+ await Promise.race([customElements.whenDefined('openai-chatkit'),new Promise((_,reject)=>setTimeout(()=>reject(Error('Chat component failed to load.')),20000))]);
+ chat.setOptions({
+  api:{url:base+'/chatkit',domainKey:bot.domainKey,fetch:(url,init)=>fetch(url,{...init,credentials:'same-origin'})},
+  theme:{colorScheme:'light',radius:'round'},
+  header:{title:{enabled:true,text:bot.name}},
+  startScreen:{greeting:bot.description,prompts:bot.prompts.map(p=>({label:p,prompt:p}))},
+  composer:{placeholder:'Ask about '+bot.name,attachments:{enabled:false}},
+  disclaimer:{text:'Answers are based on the configured BRIC reference documents.'}
+ });
+ chat.hidden=false;status.textContent=bot.demo?'Offline document preview — model responses are disabled.':'';
+}
+fetch(base).then(async r=>{if(!r.ok)throw Error('Assistant not found.');bot=await r.json();document.querySelector('#name').textContent=bot.name;document.title=bot.name;
+ if(bot.access==='restricted'){login.hidden=false;status.textContent='This assistant requires an access key.';}else await connect('');
+}).catch(e=>status.textContent=e.message);
+login.addEventListener('submit',e=>{e.preventDefault();connect(document.querySelector('#key').value).catch(e=>status.textContent=e.message);document.querySelector('#key').value='';});
+chat.addEventListener('chatkit.error',()=>status.textContent='The response could not be completed. Refresh the page or try again later.');
+</script></body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "Flow Cytometry",
+  "description": "Explore cell sorting, multicolour panels and sample requirements.",
+  "scope": "BRIC flow cytometry, cell sorting, panel design, antibody titration, doublet discrimination and FlowJo.",
+  "access": "public",
+  "prompts": [
+    "Why should I titrate my antibodies?",
+    "Which cell sorter fits my sample?"
+  ],
+  "daily_requests": 100
+}
