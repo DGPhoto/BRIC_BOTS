@@ -1,0 +1,4 @@
+SESSION_SECRET="REPLACE_WITH_RANDOM_SECRET_AT_LEAST_32_CHARACTERS"
+OPENAI_API_KEY=""
+# Required only for a bot configured with access=restricted; minimum 16 characters.
+# BOT_INTERNAL_ACCESS_KEY=""

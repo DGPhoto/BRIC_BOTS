@@ -18,6 +18,7 @@ async function connect(accessKey){
  chat.setOptions({
   api:{url:base+'/chatkit',domainKey:bot.domainKey,fetch:(url,init)=>fetch(url,{...init,credentials:'same-origin'})},
   theme:{colorScheme:'light',radius:'round'},
+  threadItemActions:{feedback:false,retry:false},
   header:{title:{enabled:true,text:bot.name}},
   startScreen:{greeting:bot.description,prompts:bot.prompts.map(p=>({label:p,prompt:p}))},
   composer:{placeholder:'Ask about '+bot.name,attachments:{enabled:false}},

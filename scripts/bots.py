@@ -5,7 +5,16 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from backend.config import BOTS_DIR, load_bot, list_bots
+from types import SimpleNamespace
+BOTS_DIR = Path(__file__).resolve().parents[1] / "bots"
+
+def load_bot(bot_id):
+    directory = BOTS_DIR / bot_id
+    data = json.loads((directory / "bot.json").read_text())
+    return SimpleNamespace(id=bot_id, directory=directory, **data)
+
+def list_bots():
+    return [load_bot(p.parent.name) for p in sorted(BOTS_DIR.glob("*/bot.json"))]
 
 def extract(path):
     suffix = path.suffix.casefold()

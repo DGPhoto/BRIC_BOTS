@@ -1,173 +1,248 @@
-# BRIC Bots
+# BRIC Bots — Cloudflare Workers + D1
 
-Sistema modulare con frontend ChatKit, backend FastAPI e bot configurati in
-cartelle indipendenti. Pronto da inserire in un repository GitHub o Bitbucket.
+Tre assistenti BRIC indipendenti, con interfaccia ChatKit e un backend TypeScript
+eseguito su Cloudflare Workers. D1 conserva conversazioni e contatori di utilizzo.
+Le configurazioni e gli indici dei bot vengono inclusi nel Worker durante il build.
 
-## Stato della pubblicazione
+- Core Facilities: `/bots/core-facilities`
+- LASM: `/bots/lasm`
+- Flow Cytometry: `/bots/flow`
 
-Il proprietario BRIC ha autorizzato la pubblicazione dei materiali del plugin.
-La cartella `plugin-source/` conserva il sorgente della release 0.1.3.
-Il workflow Import plugin documents recupera gli allegati dalle fonti pubbliche,
-popola le knowledge base e genera gli indici. Lo stato di ogni documento è in
-`plugin-source/import-report.json`, quando il workflow ha terminato.
+Il runtime usa il protocollo HTTP/SSE di ChatKit per messaggi testuali, cronologia,
+paginazione, rinomina e cancellazione dei thread. Il backend chiama direttamente
+l'API Responses. Gli SDK Python ChatKit e Agents non sono dipendenze del servizio.
+Upload, strumenti client, feedback e rigenerazione dei messaggi non sono implementati.
 
-## Bot inclusi
+## 1. Prerequisiti
 
-- `/bots/core-facilities` — orientamento fra le core facility.
-- `/bots/lasm` — microscopia, screening e automazione.
-- `/bots/flow` — citometria, sorting e formazione tecnica.
+- Node.js 22 o successivo, npm e Git.
+- Un account Cloudflare con accesso a Workers e D1.
+- Una chiave API OpenAI e un modello disponibile nel relativo progetto.
+- Una domain key ChatKit registrata per il dominio del sito.
+- Python serve soltanto per aggiungere/estrarre documenti, non al server online.
 
-I tre bot sono pubblici. Le cartelle knowledge sono predisposte per i documenti di ogni bot.
-I file sources.json indicano le pagine di riferimento del materiale BRIC.
-Gli indici vengono ricostruiti dall'importazione. Controlla il relativo report.
+```bash
+git clone https://github.com/DGPhoto/BRIC_BOTS.git
+cd BRIC_BOTS
+npm ci
+npx wrangler login
+```
 
-## Requisiti
+I documenti e gli indici sono già nel repository, in base all'autorizzazione BRIC.
+`plugin-source/` conserva i materiali del plugin 0.1.3. Il report di importazione
+riporta provenienza e controllo della dimensione degli allegati.
+Le tariffe e le configurazioni iniziali provengono dalla raccolta di novembre 2026.
+Il PDF S8 è allegato ma privo di testo estratto. La sua trascrizione va verificata.
 
-Python 3.12. Account API con modello abilitato, dominio registrato per ChatKit
-e relativa domain key. L'accesso al modello usa le credenziali API del servizio,
-indipendenti dalla sessione ChatGPT con cui hai creato il plugin.
+## 2. Crea D1
 
-## Avvio locale
+```bash
+npx wrangler d1 create bric-bots
+```
 
-Dalla radice del repository:
+Copia il database_id restituito in `wrangler.jsonc`, sostituendo lo UUID di soli
+zeri. Mantieni `binding: "DB"` e `database_name: "bric-bots"`. Se Wrangler propone
+di aggiungere una seconda voce al file, modifica invece quella già presente.
+
+Applica lo schema al database remoto:
+
+```bash
+npm run db:remote
+```
+
+Lo schema contiene thread, messaggi, quote e un lease per evitare due generazioni
+simultanee sulla stessa conversazione. Le cancellazioni dei thread rimuovono i
+messaggi con una foreign key. Ogni lettura/modifica verifica bot e proprietario.
+
+## 3. Configura modello e dominio
+
+In `wrangler.jsonc`, sezione `vars`, imposta:
+
+| Variabile | Valore |
+|---|---|
+| APP_ORIGIN | URL esatto del sito, senza slash finale |
+| OPENAI_MODEL | ID del modello disponibile nel tuo progetto API |
+| CHATKIT_DOMAIN_KEY | Domain key ChatKit registrata per quel sito |
+| BOT_DAILY_LIMIT | Numero massimo di richieste al giorno per bot |
+| DEMO_MODE | `0` per risposte reali, `1` per estratti offline |
+
+Puoi iniziare con `https://bric-bots.TUO-SUBDOMAIN.workers.dev`. Dopo il primo deploy
+Wrangler mostra l'indirizzo. Aggiorna APP_ORIGIN e la domain key e distribuisci di
+nuovo prima di provare la chat. Se conosci già il dominio finale, usa quello.
+
+I segreti si inseriscono via terminale, senza metterli nel repository:
+
+```bash
+npx wrangler secret put OPENAI_API_KEY
+npx wrangler secret put SESSION_SECRET
+```
+
+Per SESSION_SECRET genera un valore casuale di almeno 32 caratteri:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+La domain key è una configurazione del componente ChatKit, distinta dalla chiave API.
+Segui la documentazione ufficiale per registrare il dominio:
+https://developers.openai.com/api/docs/guides/custom-chatkit
+https://openai.github.io/chatkit-js/api/openai/chatkit/type-aliases/customapiconfig/
+
+OPENAI_BASE_URL è opzionale. L'endpoint deve supportare Responses, streaming e
+output JSON strutturati. La compatibilità di altri provider richiede una prova.
+
+## 4. Distribuisci
+
+```bash
+npm test
+npm run check:bundle
+npm run deploy
+```
+
+Apri prima `https://TUO-SITO/health`, poi la home e uno dei bot.
+La verifica del bundle non pubblica nulla. Il deploy reale richiede il tuo account.
+Le chiavi modello non sono state usate nei test automatici.
+
+## 5. Collega il dominio Cloudflare
+
+Nel dashboard Cloudflare apri Workers & Pages → bric-bots → Settings →
+Domains & Routes → Add → Custom Domain. Inserisci per esempio `chat.tuodominio.it`.
+Cloudflare crea i record DNS e il certificato.
+
+Se sullo stesso hostname esiste già un CNAME, risolvi il conflitto prima di
+aggiungere il Custom Domain. Puoi registrare il dominio anche in wrangler.jsonc:
+
+```json
+"routes": [
+  {"pattern": "chat.tuodominio.it", "custom_domain": true}
+]
+```
+
+Conserva questa configurazione nel file per i deploy successivi.
+Aggiorna APP_ORIGIN e la domain key per il dominio finale, poi riesegui il deploy.
+Sul CMS BRIC basta un pulsante verso la home o verso il percorso di un bot.
+
+Guida ufficiale:
+https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+
+## 6. Sviluppo locale
+
+```bash
+cp .dev.vars.example .dev.vars
+npm run db:local
+npm run dev
+```
+
+Imposta un vero SESSION_SECRET in .dev.vars. Le variabili non segrete rimangono in
+wrangler.jsonc. Per la prova locale usa APP_ORIGIN=`http://localhost:8787`.
+Inserisci OPENAI_API_KEY in .dev.vars per risposte reali, oppure DEMO_MODE=1.
+Per visualizzare il componente ChatKit serve una domain key valida per il dominio
+di prova. Il database locale è separato da quello remoto.
+Non committare .dev.vars: è già escluso tramite .gitignore.
+
+## 7. Aggiungi bot e documenti
+
+La struttura per bot resta:
+
+```text
+bots/nome-bot/
+  bot.json
+  instructions.md
+  knowledge/
+  sources.json
+  index.json
+```
+
+Le regole comuni sono in instructions.md alla radice.
+Per creare un nuovo bot, installa le sole dipendenze di estrazione:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-python -c "import secrets; print(secrets.token_hex(32))"
-```
-
-Copia il segreto generato in SESSION_SECRET. Compila OPENAI_API_KEY,
-OPENAI_MODEL con un ID effettivamente disponibile nel tuo account, e
-CHATKIT_DOMAIN_KEY. La domain key deve essere valida per il dominio del
-frontend. Vedi la guida ufficiale
-https://developers.openai.com/api/docs/guides/custom-chatkit
-e la configurazione frontend
-https://openai.github.io/chatkit-js/api/openai/chatkit/type-aliases/customapiconfig/
-
-```bash
-python scripts/bots.py index --all
-uvicorn backend.app:app --env-file .env --host 127.0.0.1 --port 8000
-```
-
-Apri http://localhost:8000. SQLite conserva le conversazioni nel file locale.
-DEMO_MODE=1 consente di provare il protocollo e la ricerca senza chiamate al
-modello: restituisce estratti testuali e segnala esplicitamente la modalità.
-Il frontend ChatKit richiede comunque la domain key. Su Vercel DEMO_MODE=1
-viene rifiutato per evitare di pubblicare accidentalmente la dimostrazione.
-
-## Creare un nuovo bot
-
-```bash
+pip install -r requirements-index.txt
 python scripts/bots.py create histocore \
   --name "Histology and Microscopy" \
   --scope "BRIC histology, tissue processing, staining and slide scanning"
 ```
 
-1. Modifica `bots/histocore/bot.json`: descrizione, scope, domande iniziali,
-   accesso, limite richieste giornaliere. Puoi specificare `model` per un
-   modello diverso da OPENAI_MODEL.
-2. Scrivi le istruzioni specifiche in `bots/histocore/instructions.md`.
-3. Copia i documenti approvati in `bots/histocore/knowledge/`.
-4. Aggiungi URL e date a `sources.json` usando il nome del file come chiave.
-5. Esegui `python scripts/bots.py index histocore`.
-6. Esegui commit e push. Il nuovo bot appare sulla home pubblica.
-
-Formati gestiti: PDF con testo, HTML, Markdown, TXT e DOCX. La ricerca è
-lessicale, senza embeddings: per domande italiane il modello viene istruito
-a cercare anche con parole tecniche inglesi. La funzione di ricerca legge
-esclusivamente l'indice del bot corrente. Per aggiungere fonti condivise
-copiale esplicitamente nelle cartelle dei bot interessati.
-
-Il comando create rifiuta ID già esistenti. Rimuovi documenti e ricostruisci
-l'indice per escluderli dalle risposte.
-
-## Bot riservato
+Modifica bot.json e instructions.md. Copia i documenti approvati in knowledge.
+Registra fonti e date in sources.json, poi:
 
 ```bash
-python scripts/bots.py create internal \
-  --name "BRIC Internal Assistant" \
-  --scope "BRIC internal procedures in the approved documents" \
-  --access restricted
+python scripts/bots.py index histocore
+npm test
+npm run deploy
 ```
 
-Imposta `BOT_INTERNAL_ACCESS_KEY` sul server con una chiave forte. Il bot è
-raggiungibile a `/bots/internal` e non viene elencato nella home pubblica.
-Il backend verifica la chiave e assegna una sessione personale per browser.
+Per ricostruire tutti gli indici usa `python scripts/bots.py index --all`.
+Il build npm incorpora gli indici già presenti. Non estrae nuovamente i PDF.
+La ricerca usa parole chiave inglesi prodotte dal classificatore, con massimo
+cinque estratti per risposta. È lessicale, non una ricerca semantica a embeddings.
+PDF con immagini e tabelle complesse possono richiedere trascrizione/OCR e verifica.
 
-Questo è un accesso con chiave condivisa, non SSO KU: chi conosce la chiave
-può accedere. Per identità individuali e revoca selettiva occorre integrare
-l'Identity Provider KU, verificare il token e derivare da esso l'owner.
-Non caricare documenti interni finché il metodo di accesso non è quello
-approvato per quei documenti. Le istruzioni del modello non concedono accessi.
-Il codice isola thread e messaggi tramite bot e owner a ogni operazione.
-Tutti i bot condividono infrastruttura e credenziali del servizio modello.
-Per separazione amministrativa completa usa deployment/database distinti.
+I file originali restano nel repository. R2 non è richiesto per la ricerca:
+i testi indicizzati sono già inclusi nel bundle Worker. Se il volume dei documenti
+cresce si può spostare lo storage in R2 senza cambiare le cartelle di lavoro.
 
-## Deploy su Vercel
+## 8. Bot riservati
 
-1. Usa questa cartella come radice del progetto Git.
-2. Importa il repository in Vercel. Framework preset: Other.
-3. Mantieni il build command `python scripts/bots.py index --all`.
-4. Collega un database PostgreSQL persistente. Configura DATABASE_URL con
-   un URL PostgreSQL, incluse le opzioni TLS richieste dal fornitore.
-5. Imposta SESSION_SECRET, OPENAI_MODEL, OPENAI_API_KEY, APP_ORIGIN con
-   l'esatto URL pubblico (senza slash finale), CHATKIT_DOMAIN_KEY e
-   BOT_DAILY_LIMIT. Disabilita DEMO_MODE.
-6. La configurazione instrada le richieste alla funzione Python e include
-   istruzioni, bot, documenti, indici e frontend nel deployment.
-7. Esegui il deploy, controlla `/health`, poi prova sessione, risposta e fonti.
-8. Vercel avvia il server e crea le tabelle se assenti. Per il pilota usa un
-   account DB con permessi di creazione; in ambienti gestiti inizializza lo
-   schema prima del deploy e rimuovi l'autocreazione secondo le vostre procedure.
+Crea un bot con `--access restricted`, per esempio `internal`.
+Imposta una chiave forte di almeno 16 caratteri:
 
-Non usare SQLite nel filesystem Vercel. Prima di pubblicare verifica i limiti
-di esecuzione e le condizioni del piano Vercel applicabile al servizio BRIC.
-La durata richiesta dalla funzione è 180 secondi, lo stream applicativo ha
-un timeout di 120 secondi. Il deploy reale su Vercel non è stato eseguito qui.
-Per le anteprime configura APP_ORIGIN e la domain key per il dominio di prova
-appropriato; un valore produzione non autorizza automaticamente un URL preview.
+```bash
+npx wrangler secret put BOT_INTERNAL_ACCESS_KEY
+```
 
-## Dominio Cloudflare e CMS BRIC
+Il nome della variabile deriva dall'ID, in maiuscolo, con trattini sostituiti da
+underscore. Il bot è escluso dalla home pubblica. Il backend verifica la chiave e
+assegna una sessione personale per browser. Ruotare la chiave invalida anche le
+sessioni di quel bot; ruotare SESSION_SECRET invalida tutte le sessioni.
+Il controllo è applicato sul server.
 
-In Vercel aggiungi per esempio `chat.tuodominio.it` a Settings → Domains.
-In Cloudflare inserisci il record esatto indicato da Vercel e usa DNS only.
-Aggiorna APP_ORIGIN e la registrazione dominio ChatKit.
-Sul CMS BRIC basta un link alla home o a un singolo bot.
+Questa modalità usa una chiave condivisa e non identifica individualmente
+gli utenti KU. Per SSO e revoca selettiva occorre integrare il sistema KU o
+Cloudflare Access e verificare i token nel backend. Un repository pubblico
+rende pubblici anche i documenti lì committati: per materiale riservato usa
+un repository privato e un deployment/database dedicati.
 
-## Limiti e gestione operativa
+## 9. Aggiornamenti da GitHub
 
-- Le API key e i segreti rimangono nel backend. Non inserirli nei file Git.
-- Le sessioni scadono dopo 24 ore. I thread restano nel DB fino a cancellazione:
-  definisci la conservazione per il servizio e una procedura periodica di pulizia.
-- La cancellazione di un thread rimuove anche i suoi messaggi nel DB applicativo.
-- I limiti sono atomici nel database, per bot, sessione e IP. I contatori
-  giornalieri/orari vanno ripuliti periodicamente; non sono un tetto monetario.
-- Dietro proxy diversi da Vercel l'IP visto dal server può essere quello del
-  proxy: configura il reverse proxy e l'identificazione client in modo fidato.
-- La chiave condivisa non ha revoca individuale. Una rotazione SESSION_SECRET
-  invalida tutte le sessioni; una semplice rotazione della access key impedisce
-  nuovi login ma non annulla le sessioni già emesse fino a scadenza.
-- Il controllo semantico rifiuta richieste fuori tema prima della generazione,
-  ma va valutato con esempi reali e tentativi di aggiramento.
-- La ricerca non effettua scraping né aggiornamenti automatici. La qualità
-  dipende dai documenti, dalla loro estrazione e dal modello configurato.
-- Tracing Agents SDK disabilitato. Le domande e i brani recuperati vengono
-  comunque inviati al provider scelto. L'hosting del server non ospita il modello.
-- Il parametro OPENAI_BASE_URL permette di provare un endpoint compatibile
-  con Chat Completions. Supporto a strumenti e output strutturati va testato.
-- Upload, azioni di prenotazione, invio email e strumenti client sono disabilitati.
+Puoi collegare il repository a Cloudflare Workers Builds oppure usare la CLI.
+Per Workers Builds configura build `npm run build` e deploy `npx wrangler deploy`.
+Il database D1 e i segreti devono essere configurati prima.
+Applica le nuove migrazioni esplicitamente con `npm run db:remote`.
+
+GitHub Actions esegue test e bundle check, senza deploy automatico o chiavi API.
+Il workflow Import plugin documents resta disponibile per reimportare i materiali
+approvati e ricostruire gli indici. Non aggiorna automaticamente le pagine del sito.
+
+## 10. Gestione e limiti
+
+- Sessioni firmate, HttpOnly, SameSite=Strict, scadenza 24 ore.
+- APP_ORIGIN deve corrispondere al dominio effettivo della chat.
+- Le quote sono atomiche in D1 per IP, sessione e bot. Limitano le richieste,
+  non costituiscono un tetto monetario del provider.
+- I messaggi restano in D1 fino alla cancellazione del thread. Definisci la
+  conservazione applicabile al servizio e ai backup prima dell'uso pubblico.
+- Per ripulire i contatori scaduti puoi eseguire periodicamente via CLI:
+  `npx wrangler d1 execute DB --remote --command "DELETE FROM quotas WHERE expires < unixepoch()*1000"`.
+- Il controllo semantico rifiuta domande fuori tema, ma non garantisce il rifiuto
+  di ogni tentativo di aggiramento. Valutalo con esempi reali.
+- Richieste limitate a 24 KB e 6.000 caratteri di testo; 20 messaggi recuperati,
+  massimo 32.000 caratteri di cronologia passati al modello.
+- Il timeout applicativo è 120 secondi e il lease conversazione 180 secondi.
+  Uno stream fallito non salva la risposta parziale come risposta completata.
+- Domande e frammenti documentali sono inviati al provider API configurato.
+  L'API Responses riceve store=false, che non sostituisce le condizioni del
+  provider sulla conservazione e sul trattamento dei dati.
+- Il servizio richiede di verificare limiti, condizioni e costi dei piani scelti.
 
 ## Verifiche
 
-```bash
-pip install -r requirements-dev.txt
-python -m pytest -q
-```
-
-I test verificano isolamento fra bot e utenti, persistenza, paginazione,
-cancellazione, quote, accesso riservato e una risposta SSE attraverso il normale
-endpoint ChatKit in modalità offline. Non verificano risposte reali del modello,
-SSO KU, browser con dominio ChatKit registrato o deployment Vercel.
+`npm test` controlla compilazione TypeScript e sette test su workerd/Miniflare
+con D1 locale e risposte modello simulate: protocollo SSE, isolamento,
+cancellazione, quote, lease, rifiuto fuori ambito e rotazione chiavi.
+`npm run check:bundle` verifica il pacchetto di deploy Cloudflare.
+La data di compatibilità è quella verificata con il runtime locale.
+Il modello reale, il dominio ChatKit registrato e il deploy nel tuo account
+richiedono una verifica con le tue credenziali.
