@@ -15,15 +15,21 @@ Upload, strumenti client, feedback e rigenerazione dei messaggi non sono impleme
 
 ## 1. Prerequisiti
 
-- Node.js 22 o successivo, npm e Git.
+- Node.js 24 consigliato (minimo 22.12.0), npm e Git.
 - Un account Cloudflare con accesso a Workers e D1.
 - Una chiave API OpenAI e un modello disponibile nel relativo progetto.
 - Una domain key ChatKit registrata per il dominio del sito.
 - Python serve soltanto per aggiungere/estrarre documenti, non al server online.
 
+Se usi nvm, `.nvmrc` seleziona Node.js 24. Node.js 16 non esegue Wrangler.
+Installa prima nvm seguendo https://github.com/nvm-sh/nvm#installing-and-updating
+e riapri il terminale. Poi:
+
 ```bash
 git clone https://github.com/DGPhoto/BRIC_BOTS.git
 cd BRIC_BOTS
+nvm install
+nvm use
 npm ci
 npx wrangler login
 ```
