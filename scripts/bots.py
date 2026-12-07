@@ -50,7 +50,7 @@ def extract(path):
                 lines.append(header + "\n" + " | ".join(row))
             table.replace_with("\n\n".join(lines or [header]))
         return [("document", soup.get_text("\n", strip=True))]
-    if suffix in {".md", ".txt"}:
+    if suffix in {".md", ".txt", ".conf"}:
         return [("document", path.read_text(encoding="utf-8"))]
     raise ValueError(f"Unsupported document format: {path.name}")
 
@@ -60,6 +60,9 @@ def index_bot(bot):
     chunks = []
     for path in sorted((bot.directory / "knowledge").glob("*")):
         if path.name.startswith(".") or path.is_dir():
+            continue
+        if path.suffix.casefold() == ".css":
+            print(f"Skipping stylesheet (not knowledge text): {path.name}", file=sys.stderr)
             continue
         for location, text in extract(path):
             if not text.strip():
