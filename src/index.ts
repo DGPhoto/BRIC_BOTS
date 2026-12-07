@@ -108,7 +108,7 @@ async function chat(req:Request,env:Env,bot:Bot,ctx:ExecutionContext) {
         if(!env.OPENAI_API_KEY||!(bot.model||env.OPENAI_MODEL))
           throw Error('Model configuration missing');
         const decision=await classify(env,bot,history,controller.signal);
-        result=decision.allowed?answer(env,bot,history,search(bot,decision.query),controller.signal):
+        result=decision.allowed?answer(env,bot,history,search(bot,decision.query,text),controller.signal):
           (async function*(){yield decision.response||'This request is outside this assistant’s scope.'})();
       }
       output={id:'msg_'+crypto.randomUUID(),thread_id:thread.id,created_at:new Date().toISOString(),

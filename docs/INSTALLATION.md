@@ -206,7 +206,9 @@ For scripted administration:
 
 Only files directly inside `knowledge/` are indexed. Scanned PDFs require OCR.
 `npm run build` embeds existing indexes; it does not extract documents.
-Search is lexical, using English keywords from the classifier, with up to five retrieved excerpts.
+Search is lexical, using English keywords from the classifier and document filenames, with up to five retrieved excerpts.
+When the latest user message names an indexed file explicitly, retrieval is restricted to that file (or the named files).
+The model also receives a bounded catalog of indexed filenames; catalog presence alone is not evidence of document contents.
 
 `sources.json` maps filenames to metadata, for example:
 
