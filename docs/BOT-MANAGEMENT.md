@@ -7,7 +7,7 @@ A technician must first install the tools on your computer. You do not need to c
 
 A bot is a chat assistant dedicated to one subject.
 For example, a Histocore bot could explain histology services and sample preparation.
-Its documents are separate from the documents used by other bots.
+Its documents are separate from the documents used by other bots. When answering, it can search for relevant passages, inspect a named document, and search again if information is missing. It cannot run commands on the cluster or check live availability.
 
 You manage three things:
 

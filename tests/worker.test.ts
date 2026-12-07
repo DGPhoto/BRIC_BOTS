@@ -30,6 +30,12 @@ before(async()=>{
     serviceBindings:{ASSETS:()=>new Response('test asset')},
     outboundService:async(req:Request)=>{
       const data=await req.json() as Record<string,unknown>;calls.push(data);
+      if(!data.stream&&data.tools) {
+        const input=data.input as any[];
+        if(input.some(i=>i.type==='function_call_output'))return Response.json({status:'completed',output:[]});
+        return Response.json({status:'completed',output:[{type:'function_call',name:'read_document',
+          call_id:'read_test',arguments:JSON.stringify({filename:'test.txt',offset:0})}]});
+      }
       if(!data.stream)return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify({
         allowed:!rejectScope,response:rejectScope?'Posso aiutarti solo con Flow Cytometry BRIC.':'',
         query:'antibody titration laser filter'
@@ -79,7 +85,7 @@ test('Workers, D1 and ChatKit streaming entry point',async()=>{
   const thread=stream[0].thread.id;
   assert.ok(stream.some(e=>e.type==='thread.item.updated'));
   assert.equal(stream.at(-1).type,'thread.item.done');
-  assert.equal(calls.length,2);
+  assert.equal(calls.length,4);
   assert.equal(calls[0].store,false);
   assert.match(String(calls[1].instructions),/antibod/i);
   const stored=await (await post('flow',{type:'threads.get_by_id',params:{thread_id:thread}},cookie)).json() as any;

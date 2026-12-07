@@ -16,7 +16,7 @@ A knowledge base is the material you want a chatbot to consult: service descript
 
 Supported files include PDF, Word (`.docx`), HTML, Markdown, and plain text. Scanned PDFs need text recognition (OCR) before they can be used.
 
-For each question, the system finds relevant passages in that chatbot's documents and sends them to the AI model to help compose an answer. Adding documents does not train a new AI model; it provides reference material for its answers.
+For each question, the AI model can search that chatbot's knowledge base, list the available documents, and read relevant documents in sections. If the first results do not answer the question, it can search again or inspect another source before writing its answer. Adding documents does not train a new AI model; it provides reference material the model can consult.
 
 ### What can you do?
 
@@ -41,7 +41,7 @@ The quality of answers depends on the documents and instructions provided. Impor
 | Python | Extracts document text and runs the guided Bot Manager |
 | Git and GitHub | Keep the project files, documents, and change history |
 
-Each chatbot's configuration and searchable document text are included in the application when it is built. Search currently uses keywords rather than embeddings.
+Each chatbot's configuration and searchable document text are included in the application when it is built. The model controls document inspection through read-only tools. The underlying search uses keywords rather than embeddings. Tool calls are limited, so complex questions may still require clarification or a statement of missing evidence.
 
 The chatbots have separate content and conversations within a shared application and database. Creating another chatbot on the same website does not require another database, API key, or ChatKit domain key.
 

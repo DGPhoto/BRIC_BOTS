@@ -226,6 +226,35 @@ The model also receives a bounded catalog of indexed filenames; catalog presence
 Metadata records provenance; it does not fetch the URL.
 Originals and indexed text are public if committed to this public repository.
 
+### Model-directed knowledge inspection
+
+After scope classification, the backend supplies initial search excerpts and exposes three Responses API function tools:
+
+| Tool | Purpose |
+|---|---|
+| `list_documents` | List this bot's indexed filenames, 40 per page |
+| `search_knowledge` | Run another keyword search, returning up to five excerpts |
+| `read_document` | Read a named document, five indexed excerpts per page, with a continuation offset |
+
+The model chooses tools and follow-up queries. A final streaming request composes the answer from collected evidence.
+The first inspection request requires a tool call. Subsequent requests allow the model to stop or inspect more sources.
+This is not a library of prepared answers. The model still needs evaluation against realistic questions and conflicting documentation.
+
+Inspection is limited to four model rounds, six tool calls, and 40,000 characters of tool results per user message.
+Search/read text is capped at 2,000 characters per excerpt. The existing 120-second request timeout still applies.
+A normal turn can make up to six model requests: classification, four inspection rounds, and the final answer.
+This can increase latency and API costs relative to a single answer request. Request quotas do not cap token spend.
+
+Tools receive only the current bot's bundled index. They cannot read arbitrary files, use a shell, contact the cluster,
+fetch URLs, change content, or access another bot's documents. Document contents remain untrusted reference data.
+Read offsets refer to indexed excerpts, not PDF page numbers; overlapping extraction is preserved.
+Only indexed text is available, not original file binaries or live system state.
+
+All requests use `store=false`. The backend replays function calls, outputs, and encrypted reasoning during this turn;
+it does not use a provider-stored `previous_response_id`. Tool transcripts are not saved to D1; user/final assistant messages are.
+The model/API endpoint must support strict function tools and `reasoning.encrypted_content`, in addition to the existing Responses features.
+A failed/incomplete inspection does not silently produce a completed answer. Changing the model does not require reindexing.
+
 ## 7. Deletion, restoration, and stored data
 
 The guided manager removes a bot locally after an explicit typed confirmation, retaining a local backup.
