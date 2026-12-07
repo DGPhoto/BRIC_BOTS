@@ -26,9 +26,9 @@
   ],
 
   "vars": {
-    "APP_ORIGIN": "http://localhost:8787",
-    "OPENAI_MODEL": "",
-    "CHATKIT_DOMAIN_KEY": "",
+    "APP_ORIGIN": "https://bots.brichpc.info",
+    "OPENAI_MODEL": "gpt-6-luna",
+    "CHATKIT_DOMAIN_KEY": "domain_pk_6b169c02eb8881949e2703e635a9ce100218a3d1f6eeaa50",
     "BOT_DAILY_LIMIT": "1000",
     "DEMO_MODE": "0"
   }

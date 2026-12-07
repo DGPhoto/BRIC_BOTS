@@ -1,0 +1,59 @@
+<html><head><link rel="stylesheet" href="slurm-guide-styles.css"></head><body>
+    <h1 id="guide-to-using-slurm"><a href="../index.html">Slurm User Guide </a></h1>
+
+    <h2> Getting Access</h2>
+
+    Of course the first step for using the cluster is having access to it.
+    For that you must be sure to have:
+
+    <ol>
+<li>Your KU credentials: user and password.</li>
+<li>Permissions on the cluster, both for the servers and the project folders. You have to ask to your Group Leader for these, he/she being the only one who knows who you are and where you do belong.</li>
+<li>Access to KU network.</li>
+<li>Access to a terminal/terminal emulator.</li>
+
+    </ol>
+
+<h3>Your KU credentials</h3>
+You need an alfanumeric user abx123 with the relative password. These are granted by KU-IT, contact your HR department if you don't have them.
+
+<h3>Permissions</h3>
+When you are in possession of KU credentials, you have to ask your Group Leader/Responsible to write an email to me (david.galligani@bric.ku.dk) to give you access to the cluster.
+<br>
+<li>SRV-supekgate-users: the gate node</li>
+
+You need to ask via KU  identity portal (identity.ku.dk) for access also to:
+
+<li>the project dir "bricsoftware" : software modules </li>
+and from serviceportal.ku.dk to :
+<li>additional project and dataset dirs belonging to your group that your group should have to work on the cluster (Compute Dataset or Compute Projects)</li>
+
+
+Your Group Leader/Responsible is the only person who knows who you are and which roles you should have access to. <br>
+
+<h3>Access to KU Network</h3>
+
+In order to access the cluster you have to be in the KU network either physically or virtually, as for security reasons is not possibe to access the servers from outside.
+In case you need to work from remote, you can use KU VPN downloading and installing  the VPN client from  <a href="https://vpn.ku.dk/"> this </a> website.
+
+
+<h3>Terminal</h3>
+
+To access the cluster you need a terminal or a terminal emulator. On Linux and Apple systems you can just open a console, in Windows you can use the PowerShell.
+Once you fired up your terminal you need to use the SSH (secure shell) command to connect:
+
+<pre class="command-line">ssh kuser@supekgate</pre>
+
+where kuser is  your alphanumerical KU user id and supekgate is an alias for one of the four gates to the cluster (supekgate01-4fl)
+If you have never connected to this particular server before you will encounter a message similar to this:
+
+<pre class="code">
+The authenticity of host 'examplehead01fl' can't be established.
+RSA key fingerprint is 2a:b6:f6:8d:9d:c2:f8:2b:8c:c5:03:06:a0:f8:59:12.
+Are you sure you want to continue connecting (yes/no)?
+</pre>
+This is your computer warning you that you are about to connect to another computer, type "yes" to proceed. This will add the HPC to your "known hosts", 
+and you shouldn't see the message again the future.
+
+</body>
+</html>

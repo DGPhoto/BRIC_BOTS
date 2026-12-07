@@ -1,0 +1,10 @@
+Documentation: www.bric.ku.dk/core-facilities/slurm/
+Quick Reference: scheat command
+CLI Documentation:  explain   command
+HPC Support:  tickets   command
+Shared Genome References:  /projects/bricsoftware/data/genome_reference/
+Templates  /projects/bricsoftware/apps/templates/
+BRIC's public web:  /datasets/bric_publicweb/
+***NEVER***  run any task on a gate node!
+Open an interactive shell instead (srun --pty /bin/bash)
+

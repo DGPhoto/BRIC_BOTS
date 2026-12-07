@@ -1,0 +1,10 @@
+{
+  "name": "Mr. Cluster",
+  "description": "How do I use the cluster?",
+  "scope": "BRIC's HPC Cluster chatbot",
+  "access": "public",
+  "daily_requests": 100,
+  "prompts": [
+    "What services can you help me with?"
+  ]
+}
