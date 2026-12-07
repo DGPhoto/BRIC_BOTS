@@ -1,6 +1,7 @@
 """Interactive content management. No deployment, Git writes, or secret handling."""
 import json
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -201,7 +202,21 @@ def main():
             break
         except Exception as error:
             print(f'Could not complete the action: {error}')
-    print('Next: ask your administrator to review and publish the changes.')
+    print('\nChanges are local. Ask your administrator to review and publish them.')
+    print('If you are the maintainer, start with:')
+    print('cd ' + shlex.quote(str(ROOT)))
+    print('nvm use')
+    print('npm test && npm run check:bundle')
+    print('\nOnly after successful checks, review and stage:')
+    print('git status')
+    print('git add -A -- bots/')
+    print('git --no-pager diff --cached --stat')
+    print('\nAfter checking the staged summary, save and publish:')
+    print('git commit -m "Update bots and knowledge bases" && git push origin main && npm run deploy')
+    print('Skip manual deploy if Cloudflare automatic deployment is configured.')
+    print('Push updates GitHub; deploy updates the website.')
+    print('If a Git viewer opens, press q to close it. --no-pager avoids it.')
+    print('See README.md: Save and publish after using the manager.')
 
 
 if __name__ == '__main__':

@@ -220,6 +220,47 @@ A Git push alone does not publish changes unless automatic deployment has been c
 
 After publication, open the chatbot and check a few answers, including their document references.
 
+### Save and publish after using the manager
+
+Run these commands from inside your repository. The first command returns to the project root even if you are currently inside a bot's knowledge folder:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+nvm use
+npm test && npm run check:bundle
+```
+
+Continue only if both checks pass. Review and stage the bot changes:
+
+```bash
+git status
+git add -A -- bots/
+git --no-pager diff --cached --stat
+```
+
+This includes new files, updates, and deletions under `bots/`. Check that the summary contains only the changes you intend to publish.
+If you also intentionally changed production configuration, review `git diff -- wrangler.jsonc` and stage it separately with `git add wrangler.jsonc`.
+
+Then save to GitHub and publish:
+
+```bash
+git commit -m "Update bots and knowledge bases" &&
+git push origin main &&
+npm run deploy
+```
+
+The `&&` operators stop this sequence if a command fails. If there are no new changes to commit, check `git status` before deciding whether a push or deploy is needed.
+
+**Push updates GitHub. Deploy updates the live website.** If Cloudflare automatic deployment is configured, omit `npm run deploy` and check its build result instead.
+
+`git --no-pager` prevents Git from opening its scrollable viewer. If you use a Git command without this option and a viewer opens, press **q** to close it. It is not a request to edit a file.
+
+Document changes made through the manager are indexed automatically. If you copied files into `knowledge/` manually, rebuild that bot's index before testing, committing, and deploying:
+
+```bash
+.venv/bin/python scripts/bots.py index YOUR_BOT_ID
+```
+
 ### Use the published chatbots
 
 Visitors open **[bots.brichpc.info](https://bots.brichpc.info)**, choose a chatbot, and type their questions. Public chatbots can also be shared through their individual addresses.

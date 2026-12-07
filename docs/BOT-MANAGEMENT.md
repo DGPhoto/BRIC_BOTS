@@ -130,6 +130,8 @@ The technician reviews, tests, saves, and publishes the changes.
 After publication, check the bot on the website with a few relevant questions.
 Check that answers cite appropriate documents and decline unrelated questions.
 
+For maintainers performing publication themselves, follow [Save and publish after using the manager](../README.md#save-and-publish-after-using-the-manager). Always return to the repository root before staging files. Git's scrollable viewer closes with **q**; the documented commands avoid it with `--no-pager`.
+
 ## Troubleshooting
 
 | Message or problem | What to do |

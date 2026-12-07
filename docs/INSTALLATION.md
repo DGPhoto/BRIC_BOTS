@@ -141,15 +141,16 @@ The manager is a local terminal application, not a multi-user web administration
 
 ## 5. Review and publish content changes
 
-From the repository root:
+From anywhere inside the repository, return to its root first:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 nvm use
 npm test
 python3 -m unittest discover -s tests -p 'test_*.py'
 npm run check:bundle
 git status --short
-git diff
+git --no-pager diff
 ```
 
 Review changes to the intended bot directories, including generated `index.json` files.
@@ -160,7 +161,7 @@ Stage only intended files, including deleted files. For example:
 
 ```bash
 git add -A -- bots/histocore
-git diff --cached --stat
+git --no-pager diff --cached --stat
 git commit -m "Update Histocore assistant"
 git push origin main
 npm run deploy
@@ -175,6 +176,8 @@ use a review branch/PR process for content editors.
 
 Check `/health`, the home page, and changed bot URLs after deployment. Test relevant and unrelated questions,
 source references, and a real model response. Automated model responses are mocked.
+
+For the complete post-manager command sequence, see [Save and publish](../README.md#save-and-publish-after-using-the-manager). If Git opens a scrollable viewer, press **q** to exit; this is not an editor. Use `git --no-pager` to avoid that viewer.
 
 ## 6. Low-level bot structure and indexing
 
