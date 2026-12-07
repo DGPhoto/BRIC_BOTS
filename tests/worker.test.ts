@@ -17,7 +17,13 @@ const bindings={
 };
 before(async()=>{
   await mkdir('.worker-build',{recursive:true});
-  await build({entryPoints:['src/index.ts'],bundle:true,format:'esm',platform:'browser',outfile:'.worker-build/test.mjs'});
+  await build({entryPoints:['src/index.ts'],bundle:true,format:'esm',platform:'browser',outfile:'.worker-build/test.mjs',
+    plugins:[{name:'test-bots',setup(build){build.onLoad({filter:/generated\/bots\.json$/},()=>({
+      loader:'json',contents:JSON.stringify(Object.fromEntries(['flow','lasm'].map(id=>[id,{
+        id,name:id,description:'Test bot',scope:'BRIC flow cytometry',access:'public',daily_requests:100,
+        instructions:'Use document evidence.',prompts:[],chunks:[{source:'test.txt',text:'Antibody titration laser filter'}]
+      }])))
+    }))}}]});
   mf=new Miniflare({
     modules:true,scriptPath:'.worker-build/test.mjs',compatibilityDate:'2026-07-30',
     bindings,d1Databases:{DB:'test-db'},

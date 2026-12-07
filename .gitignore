@@ -15,3 +15,5 @@ node_modules/
 generated/
 dist/
 !.dev.vars.example
+
+.bot-backups/

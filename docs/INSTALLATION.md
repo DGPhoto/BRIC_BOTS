@@ -1,0 +1,319 @@
+# Technical installation and operations
+
+Audience: technicians and system administrators. For daily content work, use the
+[Bot Management guide](BOT-MANAGEMENT.md).
+
+## Architecture
+
+- TypeScript Worker on Cloudflare handles application requests and the ChatKit HTTP/SSE subset.
+- D1 stores threads, messages, usage counters, and conversation locks.
+- The backend calls the OpenAI Responses API directly; Python ChatKit and Agents SDKs are not runtime dependencies.
+- ChatKit provides the browser interface.
+- Bot configuration, instructions, and prebuilt lexical indexes are embedded during the build.
+- Python extracts PDF, DOCX, HTML, Markdown, and TXT documents offline.
+- R2 is not required for this implementation.
+
+Uploads, client tools, feedback, and response regeneration are not implemented.
+
+## 1. Prerequisites and checkout
+
+Use Node.js 24 (minimum 22.12.0), npm, Git, Python 3, and Python venv support.
+You need a Cloudflare account with Workers/D1 and an OpenAI API project with model access and billing.
+
+Install nvm using its official instructions if required:
+https://github.com/nvm-sh/nvm#installing-and-updating
+
+```bash
+git clone https://github.com/DGPhoto/BRIC_BOTS.git
+cd BRIC_BOTS
+nvm install
+nvm use
+npm ci
+npx wrangler login
+```
+
+Optionally use `nvm alias default 24` for new shells.
+
+## 2. D1 database (new installations only)
+
+```bash
+npx wrangler d1 create bric-bots
+```
+
+Decline an offer to append a second binding. Update the existing entry in `wrangler.jsonc`:
+
+```jsonc
+"d1_databases": [
+  {
+    "binding": "DB",
+    "database_name": "bric-bots",
+    "database_id": "YOUR_DATABASE_ID",
+    "migrations_dir": "migrations"
+  }
+]
+```
+
+Keep the binding name `DB`. Never recreate the production database to add or remove a bot.
+
+```bash
+npm run db:remote
+```
+
+The migration creates threads, messages, quotas, and leases. Thread deletion cascades to its messages.
+Apply subsequent migrations explicitly before deploying code that needs them.
+
+## 3. Domain, model, and secrets
+
+Configure `vars` in `wrangler.jsonc`:
+
+```jsonc
+"vars": {
+  "APP_ORIGIN": "https://bots.brichpc.info",
+  "OPENAI_MODEL": "YOUR_AVAILABLE_MODEL_ID",
+  "CHATKIT_DOMAIN_KEY": "domain_pk_YOUR_KEY",
+  "BOT_DAILY_LIMIT": "1000",
+  "DEMO_MODE": "0"
+}
+```
+
+`APP_ORIGIN` must match the frontend origin without a trailing slash.
+Choose an available Responses API model; `DEMO_MODE=1` returns offline excerpts instead of model answers.
+`BOT_DAILY_LIMIT` controls the per-bot aggregate quota; `bot.json` supplies per-IP and per-session daily limits via `daily_requests`.
+
+Register the frontend hostname in the OpenAI domain allowlist and copy its public ChatKit key:
+https://platform.openai.com/settings/organization/security/domain-allowlist
+
+Store secrets outside Git:
+
+```bash
+npx wrangler secret put OPENAI_API_KEY
+openssl rand -hex 32
+npx wrangler secret put SESSION_SECRET
+```
+
+Paste the generated random value into the last prompt. Use at least 32 characters.
+Do not use a personal password. Repeating `secret put` replaces the value.
+The D1 ID and ChatKit domain key are public configuration and can be committed.
+
+`OPENAI_BASE_URL` optionally overrides the API base URL. Alternative providers must support
+Responses, streaming, and structured JSON output; compatibility requires verification.
+
+### Custom domain
+
+In Cloudflare, select **Workers & Pages → bric-bots → Domains → Add Domain**.
+Enter `bots.brichpc.info`. The parent zone must be active in the same account.
+Resolve an existing DNS record conflict if necessary. Cloudflare creates DNS and the certificate.
+
+Preserve the custom domain in `wrangler.jsonc` if managing routes in source control:
+
+```jsonc
+"routes": [
+  {"pattern": "bots.brichpc.info", "custom_domain": true}
+]
+```
+
+Keep domain registration, routes, and `APP_ORIGIN` aligned. The institutional CMS can link to the home page or `/bots/BOT_ID`.
+
+## 4. Prepare the content manager
+
+On each content editor's Linux/macOS computer with a repository checkout:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-index.txt
+./manage-bots.sh
+```
+
+No Cloudflare or OpenAI credentials are needed to create local content drafts.
+The launcher uses the project environment without requiring manual activation.
+If `venv` is unavailable, install the operating system's Python venv package first.
+Windows users can use WSL for this launcher.
+
+The manager offers creation, document import/removal, metadata/instruction editing, deletion, and restoration.
+It rebuilds indexes automatically. Document and detail updates are backed up and rolled back if indexing fails.
+It does not run Git commits, push, delete database records, manage secrets, or deploy.
+
+Local backups live in `.bot-backups/`, excluded from Git. Arrange appropriate local storage and retention.
+Before deletion a complete bot directory is copied there. Restoration never overwrites an existing bot.
+
+Provide a checkout to each editor and agree how drafts reach the maintainer (Git branch/PR or managed handoff).
+The manager is a local terminal application, not a multi-user web administration portal.
+
+## 5. Review and publish content changes
+
+From the repository root:
+
+```bash
+nvm use
+npm test
+python3 -m unittest discover -s tests -p 'test_*.py'
+npm run check:bundle
+git status --short
+git diff
+```
+
+Review changes to the intended bot directories, including generated `index.json` files.
+Check source provenance, public-release approval, document extraction, instructions, and daily limits.
+An empty knowledge base can be created as a draft; add documents before public use.
+
+Stage only intended files, including deleted files. For example:
+
+```bash
+git add -A -- bots/histocore
+git diff --cached --stat
+git commit -m "Update Histocore assistant"
+git push origin main
+npm run deploy
+```
+
+Use the actual changed bot paths. If a deleted path cannot be staged by path, review `git status`
+and use `git add -u -- bots` for tracked deletions.
+
+A push alone does not deploy unless Cloudflare Workers Builds has been configured.
+The included GitHub workflow validates changes only. With automatic deployment, pushing the deployment branch publishes changes:
+use a review branch/PR process for content editors.
+
+Check `/health`, the home page, and changed bot URLs after deployment. Test relevant and unrelated questions,
+source references, and a real model response. Automated model responses are mocked.
+
+## 6. Low-level bot structure and indexing
+
+```text
+bots/BOT_ID/
+  bot.json
+  instructions.md
+  knowledge/
+  sources.json
+  index.json
+```
+
+IDs use lowercase letters, numbers, and hyphens (maximum 48 characters).
+The root `instructions.md` is shared; each bot adds its own instructions.
+`bot.json` includes name, description, scope, access (`public` or `restricted`), prompts, and positive integer `daily_requests`.
+
+For scripted administration:
+
+```bash
+.venv/bin/python scripts/bots.py create histocore \
+  --name "Histology and Microscopy" \
+  --scope "BRIC histology, tissue processing, staining and slide scanning"
+.venv/bin/python scripts/bots.py index histocore
+.venv/bin/python scripts/bots.py index --all
+```
+
+Only files directly inside `knowledge/` are indexed. Scanned PDFs require OCR.
+`npm run build` embeds existing indexes; it does not extract documents.
+Search is lexical, using English keywords from the classifier, with up to five retrieved excerpts.
+
+`sources.json` maps filenames to metadata, for example:
+
+```json
+{
+  "guide.pdf": {
+    "url": "https://example.org/guide.pdf",
+    "retrieved_at": "2026-12-07"
+  }
+}
+```
+
+Metadata records provenance; it does not fetch the URL.
+Originals and indexed text are public if committed to this public repository.
+
+## 7. Deletion, restoration, and stored data
+
+The guided manager removes a bot locally after an explicit typed confirmation, retaining a local backup.
+Publish the deletion using section 5. The bot disappears from the directory and its endpoint becomes unavailable.
+Tests use independent bot fixtures, so removing the original production bots does not require keeping them for tests.
+
+For manual removal use `git rm -r bots/BOT_ID` after arranging any required backup, then review, test, commit, and deploy.
+Remove external links separately.
+
+Removing a bot does not delete D1 conversations, Git history, other clones, local backups, or unused restricted-access secrets.
+Never delete the shared D1 database to remove one bot. Plan any database cleanup separately against the current schema and retention policy.
+Reusing an old ID can reconnect that logical bot identity to retained data; consider a new ID when creating an unrelated service.
+
+Remove an unused access secret when appropriate:
+
+```bash
+npx wrangler secret delete BOT_HISTOCORE_ACCESS_KEY
+```
+
+To restore from Git:
+
+```bash
+git log --all -- bots/histocore
+git restore --source=COMMIT_WITH_BOT --staged --worktree -- bots/histocore
+```
+
+Review, test, commit, and deploy. Recreate any removed access secret if restoring a restricted bot.
+Git deletion does not erase previously published documents from history.
+
+## 8. Restricted bots
+
+Create with `--access restricted` or change `access` in `bot.json`.
+Set an access secret of at least 16 characters:
+
+```bash
+npx wrangler secret put BOT_INTERNAL_SUPPORT_ACCESS_KEY
+```
+
+For ID `internal-support`, the secret is `BOT_INTERNAL_SUPPORT_ACCESS_KEY`:
+uppercase the ID, replace hyphens with underscores, and add `BOT_` / `_ACCESS_KEY`.
+
+Restricted bots are excluded from the public directory. Backend checks enforce the shared key.
+Rotating a bot key invalidates its sessions; rotating `SESSION_SECRET` invalidates all sessions.
+This is not KU SSO or individual user identity. SSO/Cloudflare Access needs additional backend token validation.
+Restricting access does not make documents in a public Git repository private.
+Use private source storage and appropriately separated infrastructure for confidential content.
+
+## 9. Local development and automation
+
+```bash
+cp .dev.vars.example .dev.vars
+npm run db:local
+npm run dev
+```
+
+In `.dev.vars` override `APP_ORIGIN=http://localhost:8787`, set a random `SESSION_SECRET`, and use
+`CHATKIT_DOMAIN_KEY=local-dev`. Provide API credentials/model for real responses or `DEMO_MODE=1` for excerpts.
+Do not commit `.dev.vars`. Local D1 is separate from production.
+
+For Workers Builds, configure build `npm run build` and deployment `npx wrangler deploy`.
+Configure D1/secrets first and apply migrations explicitly. Ensure CI runs both Worker and manager tests.
+The plugin import workflow reimports approved plugin documents, not arbitrary refreshed website contents.
+
+## 10. Limits and operations
+
+- Signed HttpOnly, SameSite=Strict sessions expire after 24 hours.
+- Per-IP, per-session, and per-bot quotas are enforced in D1; they are not monetary spending caps.
+- Threads/messages remain until deleted. Define retention and backup policies.
+- Requests are limited to 24 KB and 6,000 characters of user text.
+- Up to 20 messages are recovered, with at most 32,000 characters of history passed to the model.
+- Application timeout: 120 seconds; lease expiry: 180 seconds.
+- A failed upstream stream is not saved as a completed answer.
+- Scope refusal and prompt-injection resistance require real-world evaluation; neither is guaranteed.
+- User messages and retrieved excerpts go to the configured provider. Responses uses `store=false`, subject to provider terms.
+
+Expired quota cleanup:
+
+```bash
+npx wrangler d1 execute DB --remote \
+  --command "DELETE FROM quotas WHERE expires < unixepoch()*1000"
+```
+
+Review provider/Cloudflare costs and limits as usage grows.
+
+## 11. Existing source materials and validation
+
+`plugin-source/` preserves approved plugin 0.1.3 materials and the import report.
+Some initial tariffs/configurations originate from November 2026; verify before relying on them.
+The S8 PDF has no extracted text and requires verified OCR/transcription.
+
+Worker tests cover HTTP/SSE, isolation, failed streams, scope rejection, quotas, locks, validation, pagination, and key rotation.
+Manager tests cover document indexing/rollback and bot deletion/restoration.
+Live model access, answer quality, production domain registration, and credentials require a separate production check.
+
+References:
+
+- https://developers.openai.com/api/docs/guides/custom-chatkit
+- https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
