@@ -345,6 +345,13 @@
     "url": "https://sid.erda.dk/share_redirect/d5ZmCU9dsa"
   },
   {
+    "source": "LASM_Operating_Guidance.md — document",
+    "text": "# LASM operating guidance: routine imaging and high-throughput imaging\n\nSource: facility user-test feedback supplied to the project maintainer on 2026-12-08.\nThis note records local operating guidance, rather than a manufacturer hardware specification.\n\nAt BRIC, the ImageXpress Confocal HT.ai is operated for high-throughput experiments. It is not the routine confocal service for a small immunofluorescence imaging experiment. Manufacturer documentation describing filter compatibility or slide support does not by itself establish that the facility offers a routine workflow on this instrument.\n\nConventional laser-scanning confocal microscopes are relevant candidates for routine immunofluorescence imaging, alongside widefield microscopes where appropriate. Selecting an instrument depends on sample thickness, required optical sectioning, resolution, sample format, number of specimens and quantitative analysis needs. A dye pair alone does not determine the preferred instrument.\n\nThis note does not establish current booking availability, user authorization, or detector settings. Those details require facility confirmation.",
+    "retrieved": "2026-12-08",
+    "provenance": "Facility user-test feedback supplied to the project maintainer",
+    "role": "operating_guidance"
+  },
+  {
     "source": "LSR_Fortesa_X20_Configuration.pdf — page 1",
     "text": "1\nCytometer Configuration\nSoftware Version BD FACSDiva 9.0\nExport Time 11/09/20 12:00:18 PM\nUser\nCytometer LSRFortessa\nSerial Number R658226R1128\nConfiguration NameX20- 2-Blue 3-Red 6-Violet 4-Yel Gr 3-UV (658226R1)\nLaser Name Type LaserPowerDetector ArrayDetectorMirror Filter Parameter\nBLUE Custom 488 60 Octagon A 655 LP670/30 BP7-AAD/PerCP/PercpCy5.5\n524 LP542/27BP Or YFP\nB 505 LP530/30 BP FITC\n495 LP510/20 BP Or GFP\nC 488/10 BP SSC\nVIOLET Custom 405 50 Octagon A 750 LP780/60 BP BV785\nB 685 LP710/50 BP BV711\nC 635 LP670/30 BP BV650\nD 600 LP610/20 BP BV605\nE 505 LP525/50 BP BV480 or BV510\nF 431/28 BP BV421\nRED Custom 640 40 Octagon A 750 LP780/60 BPAPC-Cy7/APC-Alexa 750\nB 690 LP730/45 BPAPC-Alexa 700/Alex 700\nC 670/30 BP APC\nYELLGRN Custom 561 50 Octagon A 750 LP780/60 BP PE-Cy7\nB 635 LP670/30 BP PE-Cy5\nC 600 LP610/20 BP PE-Texas Red/PI\nD 585/15 BP PE\nUV Custom 355 15 Trigon A 685 LP740/35 BP BD Horizon BUV737\nB 450LP515/30 BP BUV496/Indo 1\nor 420LP450/50 BP Dapi/Hoest/FVS440\nC 379/28 BP Brilliant UV 395",
     "url": "https://www.bric.ku.dk/research-files/core-facilities/facs/LSR_Fortesa_X20_Configuration.pdf"

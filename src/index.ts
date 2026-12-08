@@ -145,7 +145,7 @@ export default {
   async fetch(req:Request,env:Env,ctx:ExecutionContext):Promise<Response> {
     try {
       const url=new URL(req.url);
-      if(url.pathname==='/health')return json({status:'ok',runtime:'cloudflare-workers'});
+      if(url.pathname==='/health')return json({status:'ok',runtime:'cloudflare-workers',model:env.OPENAI_MODEL,retrieval:'expanded-context-v1'});
       if(url.pathname==='/api/bots'&&req.method==='GET')
         return json(Object.values(bots).filter(b=>b.access==='public').map(details));
       const match=url.pathname.match(/^\/api\/bots\/([a-z0-9-]+)(?:\/(session|chatkit))?$/);

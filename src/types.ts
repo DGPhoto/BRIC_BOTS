@@ -1,4 +1,4 @@
-export interface Chunk {source:string; text:string; url?:string; retrieved?:string}
+export interface Chunk {source:string; text:string; url?:string; retrieved?:string; role?:'operating_guidance'}
 export interface Bot {
   id:string; name:string; description:string; scope:string; access:'public'|'restricted';
   instructions:string; prompts:string[]; daily_requests:number; model?:string; chunks:Chunk[];

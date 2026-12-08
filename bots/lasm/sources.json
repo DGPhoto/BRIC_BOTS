@@ -5,5 +5,10 @@
   },
   "LASM_ERDA_Filters.pdf": {
     "url": "https://sid.erda.dk/share_redirect/d5ZmCU9dsa"
+  },
+  "LASM_Operating_Guidance.md": {
+    "retrieved": "2026-12-08",
+    "provenance": "Facility user-test feedback supplied to the project maintainer",
+    "role": "operating_guidance"
   }
 }

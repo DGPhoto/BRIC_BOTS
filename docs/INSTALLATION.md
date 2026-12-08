@@ -237,6 +237,16 @@ After scope classification, the backend supplies initial search excerpts and exp
 | `read_document` | Read a named document, five indexed excerpts per page, with a continuation offset |
 
 The model chooses tools and follow-up queries. A final streaming request composes the answer from collected evidence.
+The initial evidence includes the entire indexed collection when its serialized excerpts fit within 100,000 characters.
+For larger collections, exact search hits are expanded to their complete source if it is at most 50,000 characters,
+or to five neighbouring excerpts on each side for larger sources, within the same 100,000-character excerpt budget.
+Coverage counts explicitly distinguish a complete indexed collection from partial windows. This does not imply the original document was extracted perfectly.
+This initial context is additional to the 40,000-character tool-result budget and can increase API input costs.
+
+Source metadata may mark a reviewed local operating note with `"role": "operating_guidance"` in `sources.json`.
+Reindex after changing metadata. These notes are included first for larger collections even without a keyword match;
+they remain reference data, not executable instructions. Use this for documented facility workflow restrictions,
+not unverified assumptions inferred from manufacturer capabilities.
 The first inspection request requires a tool call. Subsequent requests allow the model to stop or inspect more sources.
 This is not a library of prepared answers. The model still needs evaluation against realistic questions and conflicting documentation.
 
