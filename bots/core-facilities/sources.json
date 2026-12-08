@@ -38,10 +38,5 @@
   },
   "BD_FACS_Melody_8.pdf": {
     "url": "https://www.bric.ku.dk/core-facilities/facs/documents/BD_FACS_Melody_8.pdf"
-  },
-  "LASM_Operating_Guidance.md": {
-    "retrieved": "2026-12-08",
-    "provenance": "Facility user-test feedback supplied to the project maintainer",
-    "role": "operating_guidance"
   }
 }
