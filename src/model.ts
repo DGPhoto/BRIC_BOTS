@@ -2,6 +2,7 @@ import {Bot,Chunk,Env,Item} from './types';
 import {knowledgeTools,runKnowledgeTool} from './knowledge';
 import {sourceName} from './retrieval';
 import {evidenceContext} from './context';
+import {generationSettings} from './settings';
 export {search,sourceName} from './retrieval';
 
 interface Upstream {
@@ -45,7 +46,7 @@ export async function classify(env:Env,bot:Bot,history:Item[],signal:AbortSignal
       'For allowed requests query is a short English search query covering relevant scientific keywords and conversation context. '+
       'For rejection response is a brief refusal in the user language. Otherwise response is empty.',
     input:inputHistory(history).slice(-6),
-    max_output_tokens:500,
+    max_output_tokens:2000,reasoning:{effort:'low'},
     text:{format:{type:'json_schema',name:'scope_decision',strict:true,schema:{
       type:'object',properties:{allowed:{type:'boolean'},response:{type:'string'},query:{type:'string'}},
       required:['allowed','response','query'],additionalProperties:false
@@ -80,6 +81,7 @@ interface ToolOutputItem {
 }
 const MAX_TOOL_ROUNDS=4,MAX_TOOL_CALLS=6,MAX_TOOL_TEXT=40000;
 export async function* answer(env:Env,bot:Bot,history:Item[],chunks:Chunk[],signal:AbortSignal) {
+  const settings=generationSettings(env);
   const names=[...new Set(bot.chunks.map(sourceName))];
   const instructions=bot.instructions+
     '\nYou can inspect this bot’s indexed knowledge using read-only tools. '+
@@ -111,7 +113,8 @@ export async function* answer(env:Env,bot:Bot,history:Item[],chunks:Chunk[],sign
     if(signal.aborted)throw Error('Knowledge inspection cancelled');
     const response=await request(env,bot,{
       instructions,input,tools:knowledgeTools,tool_choice:round===0?'required':'auto',
-      parallel_tool_calls:false,include:['reasoning.encrypted_content'],max_output_tokens:1800
+      parallel_tool_calls:false,include:['reasoning.encrypted_content'],
+      reasoning:{effort:settings.reasoningEffort},max_output_tokens:settings.inspectionMaxOutputTokens
     },signal);
     const data=await response.json() as {status?:string;output?:ToolOutputItem[]};
     if(data.status!=='completed'||!Array.isArray(data.output))throw Error('Knowledge inspection did not complete');
@@ -140,7 +143,8 @@ export async function* answer(env:Env,bot:Bot,history:Item[],chunks:Chunk[],sign
       'For a recommendation, name the relevant alternatives you evaluated and explain how their suitability differs; '+
       'do not present the first compatible option as an exhaustive comparison. '+
       'Do not ask the user to upload an indexed document merely because you did not finish reading it.',
-    input,tools:knowledgeTools,tool_choice:'none',max_output_tokens:1800,stream:true
+    input,tools:knowledgeTools,tool_choice:'none',reasoning:{effort:settings.reasoningEffort},
+    max_output_tokens:settings.answerMaxOutputTokens,stream:true
   },signal);
   let completed=false;
   for await(const event of sse(result)) {

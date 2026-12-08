@@ -1,3 +1,4 @@
+import {generationSettings} from './settings';
 import {Context,Env,HttpError,Item,ThreadRow} from './types';
 
 export class Store {
@@ -18,7 +19,7 @@ export class Store {
     const token=crypto.randomUUID();
     const row=await this.env.DB.prepare(
       'UPDATE threads SET lock_token=?,lock_until=? WHERE id=? AND bot=? AND owner=? AND lock_until<? RETURNING id')
-      .bind(token,Date.now()+180000,id,this.ctx.bot.id,this.ctx.owner,Date.now()).first();
+      .bind(token,Date.now()+generationSettings(this.env).leaseMs,id,this.ctx.bot.id,this.ctx.owner,Date.now()).first();
     if(!row) {await this.thread(id);throw new HttpError(409,'This conversation is busy. Please wait.')}
     return token;
   }

@@ -265,6 +265,10 @@ Document changes made through the manager are indexed automatically. If you copi
 
 Visitors open **[bots.brichpc.info](https://bots.brichpc.info)**, choose a chatbot, and type their questions. Public chatbots can also be shared through their individual addresses.
 
+## Reasoning and response budgets
+
+The current configuration gives Astra `high` reasoning effort, up to 12,000 output tokens per document-inspection step and 25,000 for the final response, with a five-minute overall timeout. These are limits, not guaranteed usage or response times. Reasoning tokens count toward these budgets, and costs can increase. Administrators can tune them in `wrangler.jsonc`; see the [technical guide](docs/INSTALLATION.md#reasoning-effort-token-budgets-and-response-time). No document changes are required.
+
 ## Further documentation
 
 - [Content management guide](docs/BOT-MANAGEMENT.md): detailed menu instructions and troubleshooting.

@@ -251,7 +251,7 @@ The first inspection request requires a tool call. Subsequent requests allow the
 This is not a library of prepared answers. The model still needs evaluation against realistic questions and conflicting documentation.
 
 Inspection is limited to four model rounds, six tool calls, and 40,000 characters of tool results per user message.
-Search/read text is capped at 2,000 characters per excerpt. The existing 120-second request timeout still applies.
+Search/read text is capped at 2,000 characters per excerpt. The default overall request timeout is now 300 seconds, configurable below.
 A normal turn can make up to six model requests: classification, four inspection rounds, and the final answer.
 This can increase latency and API costs relative to a single answer request. Request quotas do not cap token spend.
 
@@ -264,6 +264,30 @@ All requests use `store=false`. The backend replays function calls, outputs, and
 it does not use a provider-stored `previous_response_id`. Tool transcripts are not saved to D1; user/final assistant messages are.
 The model/API endpoint must support strict function tools and `reasoning.encrypted_content`, in addition to the existing Responses features.
 A failed/incomplete inspection does not silently produce a completed answer. Changing the model does not require reindexing.
+
+### Reasoning effort, token budgets, and response time
+
+These settings apply across bots, without changing their knowledge documents or content instructions:
+
+| Variable in `wrangler.jsonc` | Current value | Allowed values |
+|---|---|---|
+| `REASONING_EFFORT` | `high` | `low`, `medium`, `high`, `xhigh`, `max` |
+| `INSPECTION_MAX_OUTPUT_TOKENS` | `12000` | Integer 1,000–64,000, per inspection model request |
+| `ANSWER_MAX_OUTPUT_TOKENS` | `25000` | Integer 1,000–64,000, for the final model request |
+| `RESPONSE_TIMEOUT_SECONDS` | `300` | Integer 30–900, for the overall turn including classification |
+
+Invalid or missing values fall back to the defaults above. The selected model must support the requested reasoning effort.
+The scope classifier uses low reasoning effort and a separate 2,000-token budget.
+Output-token budgets include internal reasoning and visible output: 25,000 does not mean a 25,000-token answer is requested.
+The model may finish before consuming these budgets, but higher limits and reasoning effort can increase latency and API costs.
+There remain at most four inspection rounds and six model requests including classification and the final answer.
+Quotas count user requests, not individual model calls or token usage; monitor provider spending separately.
+
+The D1 conversation lease is calculated as the configured timeout plus 60 seconds, preventing a longer answer from outliving its lock.
+The server sends SSE comment heartbeats every 15 seconds while processing. These keep the stream active without adding chat text.
+Client/network disconnections or platform limits may still interrupt a response before the application deadline.
+`GET /health` reports the global model and effective generation settings for deployment verification; individual bot model overrides still take precedence.
+Changes require a deployment, but no database migration or document reindexing.
 
 ## 7. Deletion, restoration, and stored data
 
@@ -335,7 +359,7 @@ The plugin import workflow reimports approved plugin documents, not arbitrary re
 - Threads/messages remain until deleted. Define retention and backup policies.
 - Requests are limited to 24 KB and 6,000 characters of user text.
 - Up to 20 messages are recovered, with at most 32,000 characters of history passed to the model.
-- Application timeout: 120 seconds; lease expiry: 180 seconds.
+- Default application timeout: 300 seconds; the conversation lease lasts 60 seconds longer (360 seconds by default). A 15-second SSE comment heartbeat keeps the connection active during inspection.
 - A failed upstream stream is not saved as a completed answer.
 - Scope refusal and prompt-injection resistance require real-world evaluation; neither is guaranteed.
 - User messages and retrieved excerpts go to the configured provider. Responses uses `store=false`, subject to provider terms.

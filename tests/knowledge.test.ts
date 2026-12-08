@@ -57,6 +57,10 @@ test('model can list, search again, and read a source; outputs and encrypted rea
     assert.equal(requests.length,5);
     const last=requests.at(-1);
     assert.equal(last.tool_choice,'none');
+    assert.equal(last.reasoning.effort,'high');
+    assert.equal(last.max_output_tokens,25000);
+    assert.equal(requests[0].reasoning.effort,'high');
+    assert.equal(requests[0].max_output_tokens,12000);
     assert.equal(last.store,false);
     assert.ok(last.input.some((i:any)=>i.encrypted_content==='opaque'));
     const results=last.input.filter((i:any)=>i.type==='function_call_output');

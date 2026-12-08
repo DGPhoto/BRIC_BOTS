@@ -1,3 +1,4 @@
+import {generationSettings} from './settings';
 import bundle from '../generated/bots.json';
 import {Bot,Env,HttpError,Item} from './types';
 import {checkOrigin,hmac,session,startSession} from './auth';
@@ -88,10 +89,13 @@ async function chat(req:Request,env:Env,bot:Bot,ctx:ExecutionContext) {
     content:[{type:'input_text',text}],attachments:[],inference_options:{}};
   try {await store.save(item,lock)} catch(error){await store.release(thread.id,lock);throw error}
   const stream=new TransformStream<Uint8Array,Uint8Array>(),writer=stream.writable.getWriter();
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),120000);
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),generationSettings(env).timeoutMs);
   async function emit(event:unknown) {
     await writer.write(encoder.encode('data: '+JSON.stringify(event)+'\n\n'));
   }
+  const heartbeat=setInterval(()=>{
+    void writer.write(encoder.encode(': keep-alive\n\n')).catch(()=>{});
+  },15000);
   const task=(async()=>{
     let output:Item|undefined;
     try {
@@ -130,7 +134,7 @@ async function chat(req:Request,env:Env,bot:Bot,ctx:ExecutionContext) {
         await emit({type:'error',code:'custom',message:'The response could not be completed. Please try again.',allow_retry:false});
       } catch {/* Client disconnected. */}
     } finally {
-      clearTimeout(timeout);controller.abort();
+      clearInterval(heartbeat);clearTimeout(timeout);controller.abort();
       await store.release(thread.id,lock);
       await writer.close().catch(()=>{});
     }
@@ -145,7 +149,7 @@ export default {
   async fetch(req:Request,env:Env,ctx:ExecutionContext):Promise<Response> {
     try {
       const url=new URL(req.url);
-      if(url.pathname==='/health')return json({status:'ok',runtime:'cloudflare-workers',model:env.OPENAI_MODEL,retrieval:'expanded-context-v1'});
+      if(url.pathname==='/health')return json({status:'ok',runtime:'cloudflare-workers',model:env.OPENAI_MODEL,retrieval:'expanded-context-v1',generation:generationSettings(env)});
       if(url.pathname==='/api/bots'&&req.method==='GET')
         return json(Object.values(bots).filter(b=>b.access==='public').map(details));
       const match=url.pathname.match(/^\/api\/bots\/([a-z0-9-]+)(?:\/(session|chatkit))?$/);
