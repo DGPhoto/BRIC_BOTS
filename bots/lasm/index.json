@@ -124,6 +124,132 @@
     "retrieved": "2026-11-11"
   },
   {
+    "source": "general-image-analysis.md — document",
+    "text": "# General image analysis: detection, measurement and reproducibility\n\nType: general scientific reference, not confirmation of installed BRIC software.\nPrepared 2026-12-09. Editorial synthesis; facility review pending.\n\n## Images are inputs to measurements\n\nSegmentation identifies objects to measure. Thresholding separates pixels according to intensity; its success depends on image characteristics and assumptions. Selecting a threshold can bias results. An automated threshold is not inherently valid for every image. Inspect whether masks identify the intended objects rather than background or merged neighbours. [1]\n\n## Define and validate the endpoint\n\nCell number, occupied area, fluorescence intensity and individual trajectories are distinct outputs. Define the required output before choosing acquisition and processing. Tracking adds an identity-over-time requirement beyond detecting objects in individual frames; this is a workflow requirement to validate, not an instrument capability inferred from a software name.\n\n## Reproducible reporting\n\nDocument the processing sequence, software, parameters and changes to image data. Preserve access to images and workflows sufficient to understand and reproduce the measurements. Identify machine-learning models and provide appropriate validation examples; attractive output images alone are not validation. [2]\n\n## Sources\n\n[1] Pete Bankhead, Introduction to Bioimage Analysis, Thresholding: https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html\n\n[2] QUAREP-LiMi, Community-developed checklists for publishing images and image analyses: https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html ; associated paper: https://doi.org/10.1038/s41592-023-01987-9",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html",
+      "https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-image-analysis.md — document",
+    "text": "sing/3-thresholding/thresholding.html\n\n[2] QUAREP-LiMi, Community-developed checklists for publishing images and image analyses: https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html ; associated paper: https://doi.org/10.1038/s41592-023-01987-9",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html",
+      "https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-imaging-service-brief.md — document",
+    "text": "# Preparing an imaging core-facility consultation\n\nType: editorial consultation worksheet, not an official BRIC access policy.\nPrepared 2026-12-09. Proposed structure; facility review pending.\n\n## Research brief\n\nA useful service enquiry describes:\n\n- The biological question and the measurement that will answer it.\n- Sample type, preparation, live/fixed status, geometry and format.\n- Labels and relevant background or unlabelled populations.\n- Required detail, depth information, duration, timing and number of specimens.\n- Intended quantification, analysis skills and data outputs.\n\nThese are prompts for collecting missing requirements, not a questionnaire to repeat when answers are already known.\n\n## Local facts to confirm\n\nFor candidate instruments, check the installed configuration, sample compatibility, environmental support, service restrictions, training and analysis support. Distinguish a documented absence from an unverified feature. Do not infer local capability from a manufacturer or another institution's instrument.\n\n## Useful consultation outcome\n\nRecord the leading approach, credible alternatives, reasons for selection, unresolved requirements and a small feasibility test where needed. General technique guides explain trade-offs; the local equipment record establishes which options are actually offered.\n\nThis worksheet does not establish booking rules, prices, contacts or staff commitments. Those require current facility documentation. It complements general-microscopy-modalities.md, general-multicolour-fluorescence.md, general-live-cell-time-lapse.md and general-image-analysis.md.",
+    "knowledge_type": "editorial_worksheet",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification"
+  },
+  {
+    "source": "general-imaging-service-brief.md — document",
+    "text": "opy-modalities.md, general-multicolour-fluorescence.md, general-live-cell-time-lapse.md and general-image-analysis.md.",
+    "knowledge_type": "editorial_worksheet",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification"
+  },
+  {
+    "source": "general-live-cell-time-lapse.md — document",
+    "text": "# General live-cell and time-lapse experiment planning\n\nType: general scientific reference, not a BRIC incubation or booking record.\nPrepared 2026-12-09. Editorial synthesis; facility review pending.\n\n## Biological conditions\n\nTime-lapse follows changes in the same specimen over time. Maintaining suitable culture conditions matters throughout the acquisition; a published multiday example is not a universal schedule. [1]\n\nTemperature, medium buffering, gas conditions, evaporation and focus stability can affect live imaging. Requirements depend on the biological preparation; one incubator setting must not be assumed suitable for every cell type. [2]\n\n## Illumination and sampling\n\nPhototoxicity can alter the biology, while photobleaching reduces fluorescence. Choose exposure, channels and sampling to capture the required dynamics without unnecessary illumination. Controls are needed to distinguish biological effects from imaging damage. [3,4]\n\n## Observation and analysis are separate requirements\n\nTransmitted-light contrast methods can complement fluorescence when examining structures not labelled by a fluorescent probe. [2]\n\nDefine whether the endpoint is population growth, a labelled fraction, morphology or individual trajectories. Specify duration, frame interval and sample format. Include a pilot to determine whether the intended measurement is feasible; visible cells are not automatically reliably segmented or tracked. Analysis validation is covered separately in general-image-analysis.md.\n\n## Sources\n\n[1] Leica, Efficient Long-term Time-lapse Microscopy: https://www.leica-microsystems.com/science-lab/life-science/efficient-long-term-time-lapse-microscopy/\n\n[2] Nikon MicroscopyU, Maintaining Live Cells on the Microscope Stage: https://www.microscopyu.com/applications/live-cell-imaging/maintaining-live-cells-on-the-microscope-stage\n\n[3] Leica, Guide to Live-Cell Imaging: https://www.leica-microsystems.com/science-lab/life-science/guide-to-live-cell-imaging/\n\n[4] ib",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://www.leica-microsystems.com/science-lab/life-science/efficient-long-term-time-lapse-microscopy/",
+      "https://www.microscopyu.com/applications/live-cell-imaging/maintaining-live-cells-on-the-microscope-stage",
+      "https://www.leica-microsystems.com/science-lab/life-science/guide-to-live-cell-imaging/",
+      "https://ibidi.com/content/338-the-live-cell-imaging-experiment"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-live-cell-time-lapse.md — document",
+    "text": "age-analysis.md.\n\n## Sources\n\n[1] Leica, Efficient Long-term Time-lapse Microscopy: https://www.leica-microsystems.com/science-lab/life-science/efficient-long-term-time-lapse-microscopy/\n\n[2] Nikon MicroscopyU, Maintaining Live Cells on the Microscope Stage: https://www.microscopyu.com/applications/live-cell-imaging/maintaining-live-cells-on-the-microscope-stage\n\n[3] Leica, Guide to Live-Cell Imaging: https://www.leica-microsystems.com/science-lab/life-science/guide-to-live-cell-imaging/\n\n[4] ibidi, The Live Cell Imaging Experiment: https://ibidi.com/content/338-the-live-cell-imaging-experiment",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://www.leica-microsystems.com/science-lab/life-science/efficient-long-term-time-lapse-microscopy/",
+      "https://www.microscopyu.com/applications/live-cell-imaging/maintaining-live-cells-on-the-microscope-stage",
+      "https://www.leica-microsystems.com/science-lab/life-science/guide-to-live-cell-imaging/",
+      "https://ibidi.com/content/338-the-live-cell-imaging-experiment"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-microscopy-modalities.md — document",
+    "text": "# General microscopy: modality and objective selection\n\nType: general scientific reference, not a BRIC instrument specification.\nPrepared 2026-12-09. Editorial synthesis; facility review pending.\n\n## Optical sectioning and contrast\n\nWidefield fluorescence collects signal originating at different depths. Out-of-focus fluorescence can obscure the structures being measured. Confocal spatial filtering suppresses out-of-focus contributions and enables optical sections and z-series. The need for depth discrimination, not the mere presence of multiple labels, is the relevant distinction. Neither technique is universally preferable for every sample. [1]\n\n## Resolution, collection efficiency and viability\n\nObjective numerical aperture affects resolution and collection of fluorescence. Magnification alone is not a resolution specification. For live imaging, acquisition speed, detector sensitivity and preservation of the specimen must be balanced; collecting excessive spatial or temporal detail can increase illumination without improving the required measurement. [2]\n\n## Turning principles into a local choice\n\nDescribe the structure to resolve, need for optical sections, sample geometry and intended measurement. Then consult the local instrument record for installed objectives, detectors, holders and operating restrictions. A technique description does not establish that a particular BRIC instrument has an accessory or supports a service.\n\n## Sources\n\n[1] Nikon MicroscopyU, Introductory Confocal Concepts: https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts\n\n[2] Nikon MicroscopyU, Optical System and Detector Requirements for Live-Cell Imaging: https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts",
+      "https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-microscopy-modalities.md — document",
+    "text": "Confocal Concepts: https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts\n\n[2] Nikon MicroscopyU, Optical System and Detector Requirements for Live-Cell Imaging: https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts",
+      "https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-multicolour-fluorescence.md — document",
+    "text": "# General multicolour fluorescence: compatibility and controls\n\nType: general scientific reference, not a BRIC filter configuration.\nPrepared 2026-12-09. Editorial synthesis; facility review pending.\n\n## Spectra and acquisition\n\nEvaluate excitation, emission and detection windows together. Broad spectral tails can produce unwanted signal in another channel. A channel label is not sufficient evidence of clean separation. Sequential excitation/detection and adjusted collection windows can reduce interference, but do not guarantee its elimination. Signal in a merged image can otherwise be mistaken for biological overlap. [1]\n\n## Controls and interpretation\n\nAcquire separately labelled controls with the relevant channels to assess contamination. Background and autofluorescence must also be assessed. Spectral unmixing is an additional method, not an automatic remedy: reference spectra, acquisition consistency and adequate signal are important. [1,2]\n\n## Decision boundary\n\nSeparate three questions: can the instrument excite and detect the labels; can it separate them adequately for the intended measurement; and is the local workflow appropriate? A nominal spectral match alone answers none of these completely. Suitable controls and actual local settings determine how confidently quantitative or localization claims can be made.\n\n## Sources\n\n[1] Evident, Spectral Bleed-Through Artifacts in Confocal Microscopy: https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/confocal/bleedthrough\n\n[2] Nikon MicroscopyU, Spectral Imaging and Linear Unmixing: https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/confocal/bleedthrough",
+      "https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-multicolour-fluorescence.md — document",
+    "text": "es/confocal/bleedthrough\n\n[2] Nikon MicroscopyU, Spectral Imaging and Linear Unmixing: https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/confocal/bleedthrough",
+      "https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
     "source": "lasm-source.md — document",
     "text": "# LASM source document\n\nSource: Laboratory Automation Screening and Microscopy.docx. Supplied by user, extracted 2026-11-09. Publication date and current operational status are unknown. Text and tables below preserve document order. Empty cells and draft placeholders are not specifications.\n\n\n\nLaboratory Automation Screening and Microscopy (LASM)\n\nBRIC’s Laboratory Automation Screening and Microscopy Facility offers assay automation, high content screening, high throughput flow cytometry, MACSima, and access to a wide variety of light microscopy machines for both live and fixed cell imaging. \n\nThe facility is fully open to researchers in academia as well as external and industrial researchers.\n\nBRIC’s Core Facility for Laboratory Automation Screening and Microscopy (LASM) offers cutting-edge assay automation, imaging, and cell-based screening services.\n\nOur open-access, flexible, state-of-the-art screening platform unlocks a wide array of possibilities for automated assays, including:\n\nArrayed CRISPR knockout and CRISPRa libraries (can be cherry picked)\n\nCompound Library and screening\n\n2D and 3D Cell Culture Assays\n\nAutomated and miniaturized multi-well plate assays\n\nFor all these assays and more, we offer readouts in\n\nHigh-Throughput Confocal Microscopy\n\nHigh-Throughput Live Cell Imaging\n\nHigh-Throughput Flow Cytometry\n\nLuminescence, fluorescence and absorbance measurements\n\nOur team is dedicated to supporting you at every step of your research journey, offering assistance with:\n\nInitial assay setup\n\nAutomation of assays\n\nScreen performance\n\nData and statistical analysis\n\nCandidate validation\n\nExplore the full potential of your research with our comprehensive support and advanced technologies. Join us and take advantage of our resources to drive your discoveries forward!\n\nPrices\n\nInstruments\n\nMicroscopes \n\n1. ImageXpress Confocal HT.ai\n\nFast, sensitive and flexible automated spinning disk confocal cell imaging using 4x, 10x, 20x (water immersion) or 40x (water imme"
   },

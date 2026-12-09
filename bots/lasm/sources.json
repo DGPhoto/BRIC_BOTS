@@ -5,5 +5,58 @@
   },
   "LASM_ERDA_Filters.pdf": {
     "url": "https://sid.erda.dk/share_redirect/d5ZmCU9dsa"
+  },
+  "general-microscopy-modalities.md": {
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts",
+      "https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  "general-multicolour-fluorescence.md": {
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/confocal/bleedthrough",
+      "https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  "general-live-cell-time-lapse.md": {
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://www.leica-microsystems.com/science-lab/life-science/efficient-long-term-time-lapse-microscopy/",
+      "https://www.microscopyu.com/applications/live-cell-imaging/maintaining-live-cells-on-the-microscope-stage",
+      "https://www.leica-microsystems.com/science-lab/life-science/guide-to-live-cell-imaging/",
+      "https://ibidi.com/content/338-the-live-cell-imaging-experiment"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  "general-image-analysis.md": {
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html",
+      "https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  "general-imaging-service-brief.md": {
+    "knowledge_type": "editorial_worksheet",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification"
   }
 }
