@@ -1,0 +1,12 @@
+{
+  "name": "Single Cell Genomics",
+  "description": "Explore BRIC single-cell and spatial omics services, sample preparation, experiment design and analysis.",
+  "scope": "BRIC Single Cell Genomics and spatial omics services; 10x Genomics Universal 3-prime and 5-prime, Flex/Apex, Epi Multiome, Parse Evercode, Smart-seq2, Patch-seq and Visium; experimental design, sample preparation, sequencing, analysis, documented prices and facility contacts.",
+  "access": "public",
+  "daily_requests": 100,
+  "prompts": [
+    "Which single-cell technology fits my samples and research question?",
+    "How should I prepare cells or nuclei for the facility?",
+    "What analysis support and cost estimates are available?"
+  ]
+}

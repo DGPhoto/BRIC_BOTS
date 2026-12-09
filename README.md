@@ -273,6 +273,10 @@ The current configuration gives Astra `high` reasoning effort, up to 12,000 outp
 
 The microscopy assistants include general scientific guides alongside local facility documents. See [Knowledge-base content and review](docs/KNOWLEDGE-BASE.md) for the topics, provenance and pending review status. General technique information does not establish the configuration or operating policy of a BRIC instrument.
 
+## Single Cell Genomics assistant
+
+A dedicated public assistant is available after deployment at `/bots/single-cells`. Its knowledge base includes the supplied facility information, technology and price cards, existing PDF protocols and linked-resource content. See [Single Cell Genomics knowledge and resource report](docs/SINGLE-CELLS.md) for provenance, representations and version ambiguities.
+
 ## Further documentation
 
 - [Content management guide](docs/BOT-MANAGEMENT.md): detailed menu instructions and troubleshooting.

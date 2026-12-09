@@ -1,0 +1,624 @@
+{
+  "technology-10x-universal-3prime.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/single-cell-genomics/",
+    "retrieved": "2026-12-09",
+    "source_type": "user_supplied_facility_snapshot",
+    "page_modified": "2026-10-23",
+    "transformation": "Exact table transposition; no scientific correction"
+  },
+  "technology-10x-flex-apex.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/single-cell-genomics/",
+    "retrieved": "2026-12-09",
+    "source_type": "user_supplied_facility_snapshot",
+    "page_modified": "2026-10-23",
+    "transformation": "Exact table transposition; no scientific correction"
+  },
+  "technology-parse-evercode.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/single-cell-genomics/",
+    "retrieved": "2026-12-09",
+    "source_type": "user_supplied_facility_snapshot",
+    "page_modified": "2026-10-23",
+    "transformation": "Exact table transposition; no scientific correction"
+  },
+  "technology-smart-seq2-patch-seq.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/single-cell-genomics/",
+    "retrieved": "2026-12-09",
+    "source_type": "user_supplied_facility_snapshot",
+    "page_modified": "2026-10-23",
+    "transformation": "Exact table transposition; no scientific correction"
+  },
+  "technology-10x-multiome.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/single-cell-genomics/",
+    "retrieved": "2026-12-09",
+    "source_type": "user_supplied_facility_snapshot",
+    "page_modified": "2026-10-23",
+    "transformation": "Exact table transposition; no scientific correction"
+  },
+  "technology-visium-hd.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/single-cell-genomics/",
+    "retrieved": "2026-12-09",
+    "source_type": "user_supplied_facility_snapshot",
+    "page_modified": "2026-10-23",
+    "transformation": "Exact table transposition; no scientific correction"
+  },
+  "bric-single-cell-price-examples.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/single-cell-genomics/",
+    "retrieved": "2026-12-09",
+    "source_type": "user_supplied_facility_snapshot",
+    "page_modified": "2026-10-23",
+    "price_table_updated": "2026-08",
+    "transformation": "Exact table labels and values, normalized by price-block and column"
+  },
+  "bric-single-cell-services.html": {
+    "url": "https://www.bric.ku.dk/core-facilities/single-cell-genomics/",
+    "retrieved": "2026-12-09",
+    "source_type": "user_supplied_facility_snapshot",
+    "page_modified": "2026-10-23",
+    "transformation": "Supplied main content; navigation/scripts removed; tables preserved separately"
+  },
+  "CG000053_CellPrepGuide_RevC.pdf": {
+    "url": "https://assets.ctfassets.net/an68im79xiti/56DlUZEsVOWc8sSG42KQis/35cbcf6dcd4b0c0196263ee93815b0ae/CG000053_CellPrepGuide_RevC.pdf",
+    "retrieved": "2026-12-09",
+    "source_type": "existing_project_protocol",
+    "page_modified": "2026-10-23",
+    "representation": "complete_existing_PDF",
+    "sha256": "7c9e07671f4f177e4afd6c146b05d1c4aee64e7b9a9a88d4576e42b8a6f18e4f"
+  },
+  "NO_FIXATION_Nuclei_isolation_with_gradient_.pdf": {
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/neusic/NO_FIXATION_Nuclei_isolation_with_gradient_.pdf",
+    "retrieved": "2026-12-09",
+    "source_type": "existing_project_protocol",
+    "page_modified": "2026-10-23",
+    "representation": "complete_existing_PDF",
+    "sha256": "9f0cbb49966523f483be9fce13170c428229061358efce0bf8b525be5e653889"
+  },
+  "FOR_FIXATION_Nuclei_isolation_with_gradient.pdf": {
+    "url": "https://www.bric.ku.dk/research-files/core-facilities/neusic/FOR_FIXATION_Nuclei_isolation_with_gradient.pdf",
+    "retrieved": "2026-12-09",
+    "source_type": "existing_project_protocol",
+    "page_modified": "2026-10-23",
+    "representation": "complete_existing_PDF",
+    "sha256": "65d0852068b42d638382844b69acdc0714e0515ccbe24f4ea42a0a8e5b917438"
+  },
+  "source-scope-and-known-ambiguities.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/single-cell-genomics/",
+    "retrieved": "2026-12-09",
+    "source_type": "editorial_source_audit",
+    "page_modified": "2026-10-23"
+  },
+  "resource-01-reference.md": {
+    "url": "https://support.parsebiosciences.com/hc/en-us/article_attachments/24326913191316",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-02-reference.md": {
+    "url": "https://www.10xgenomics.com/support/spatial-gene-expression-hd/documentation/steps/experimental-design-and-planning/visium-hd-spatial-applications-protocol-planner",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-03-reference.md": {
+    "url": "https://www.10xgenomics.com/products/universal-three-prime-gene-expression",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-04-reference.md": {
+    "url": "https://www.10xgenomics.com/products/universal-five-prime-gene-expression",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-05-reference.md": {
+    "url": "https://www.10xgenomics.com/products/flex-gene-expression",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-06-reference.md": {
+    "url": "https://www.10xgenomics.com/products/epi-multiome",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-07-reference.md": {
+    "url": "https://www.parsebiosciences.com/products/evercode-wt-mini/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-08-reference.md": {
+    "url": "https://www.parsebiosciences.com/products/evercode-wt/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-09-reference.md": {
+    "url": "https://www.parsebiosciences.com/products/evercode-wt-mega/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-10-publication.md": {
+    "url": "https://www.nature.com/articles/nprot.2014.006",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication"
+  },
+  "resource-11-publication.md": {
+    "url": "https://www.nature.com/articles/s41467-020-18752-7",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication"
+  },
+  "resource-12-publication.md": {
+    "url": "https://www.nature.com/articles/nbt.3445",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication"
+  },
+  "resource-13-publication.md": {
+    "url": "https://www.nature.com/articles/nbt.3443",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication"
+  },
+  "resource-14-reference.md": {
+    "url": "https://www.10xgenomics.com/products/spatial-gene-expression",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-15-reference.md": {
+    "url": "https://www.10xgenomics.com/products/visium-hd-spatial-gene-expression",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-17-reference.md": {
+    "url": "https://www.10xgenomics.com/support/flex-gene-expression/documentation/steps/sample-prep/fixation-of-cells-and-nuclei-for-chromium-single-cell-gene-expression-flex",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-18-reference.md": {
+    "url": "https://support.parsebiosciences.com/hc/en-us/articles/23914665218324-Evercode-Nuclei-Fixation-v3-User-Guides",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-19-reference.md": {
+    "url": "https://support.parsebiosciences.com/hc/en-us/articles/23914547728660-Evercode-Cell-Fixation-v3-User-Guides",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-22-reference.md": {
+    "url": "https://www.10xgenomics.com/support",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-23-reference.md": {
+    "url": "https://support.parsebiosciences.com/hc/en-us/categories/18950704717076-User-Guides",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-24-reference.md": {
+    "url": "https://www.10xgenomics.com/support/epi-atac/documentation/steps/sequencing/flowcell-capacity-calculator",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-25-reference.md": {
+    "url": "https://emea.illumina.com/products/by-type/sequencing-kits/cluster-gen-sequencing-reagents/novaseq-reagent-kits.html#tabs-aa354434cd-item-13b43c9bf1-order",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_documentation"
+  },
+  "resource-26-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41857760/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "41857760"
+  },
+  "resource-27-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41986335/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "41986335"
+  },
+  "resource-28-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41856523/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "41856523"
+  },
+  "resource-29-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42134332/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "42134332"
+  },
+  "resource-30-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41606654/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "41606654"
+  },
+  "resource-31-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41735303/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "41735303"
+  },
+  "resource-32-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40083719/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "40083719"
+  },
+  "resource-33-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41436444/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "41436444"
+  },
+  "resource-34-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39029458/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "39029458"
+  },
+  "resource-35-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38695342/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "38695342"
+  },
+  "resource-36-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38729450/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "38729450"
+  },
+  "resource-37-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40997796/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "40997796"
+  },
+  "resource-38-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38559123/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "38559123"
+  },
+  "resource-39-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38766140/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "38766140"
+  },
+  "resource-40-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38714540/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "38714540"
+  },
+  "resource-41-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38089143/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "38089143"
+  },
+  "resource-42-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34838304/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "34838304"
+  },
+  "resource-43-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35821504/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "35821504"
+  },
+  "resource-44-publication.md": {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9643511/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "36348001"
+  },
+  "resource-45-publication.md": {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9555788/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "36223459"
+  },
+  "resource-46-publication.md": {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9420913/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "36046338"
+  },
+  "resource-47-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35719864/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "35719864"
+  },
+  "resource-48-publication.md": {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7541486/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "33028830"
+  },
+  "resource-49-publication.md": {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7678822/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "33214565"
+  },
+  "resource-50-publication.md": {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7507454/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "32744742"
+  },
+  "resource-51-publication.md": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31092921/",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "abstract_based_editorial_summary",
+    "complete_protocol": false,
+    "knowledge_type": "research_publication",
+    "pmid": "31092921"
+  },
+  "attachment-01-reference.md": {
+    "url": "https://support.parsebiosciences.com/hc/en-us/article_attachments/24327010697236",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_protocol",
+    "kit_skus": [
+      "ECFN3300"
+    ]
+  },
+  "attachment-03-reference.md": {
+    "url": "https://support.parsebiosciences.com/hc/en-us/article_attachments/36925464005396",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_protocol",
+    "kit_skus": [
+      "ECFN3301"
+    ]
+  },
+  "attachment-05-reference.md": {
+    "url": "https://support.parsebiosciences.com/hc/en-us/article_attachments/36925465380628",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_protocol",
+    "kit_skus": [
+      "ECFN3501"
+    ]
+  },
+  "attachment-09-reference.md": {
+    "url": "https://support.parsebiosciences.com/hc/en-us/article_attachments/24326905646612",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_protocol",
+    "kit_skus": [
+      "ECFC3301",
+      "ECFC3303",
+      "ECFC3305"
+    ]
+  },
+  "attachment-11-reference.md": {
+    "url": "https://support.parsebiosciences.com/hc/en-us/article_attachments/36925193604244",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_protocol",
+    "kit_skus": [
+      "ECFC3501",
+      "ECFC3503",
+      "ECFC3505"
+    ]
+  },
+  "attachment-19-reference.md": {
+    "url": "https://cdn.10xgenomics.com/image/upload/q_auto/v1704391365/support-documents/CG000478_DemonstratedProtocol_Cell_NucleiFixation_Chromium_FixedRNA_Profiling_RevD.pdf",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_protocol",
+    "kit_skus": []
+  },
+  "attachment-visium-planner-reference.md": {
+    "url": "https://cdn.10xgenomics.com/raw/upload/v1775504665/support-documents/CG000698_VisiumHDSpatialGeneExpressionProtocolPlanner_RevF.xlsx",
+    "retrieved": "2026-12-09",
+    "source_type": "external_resource",
+    "representation": "source_summary",
+    "complete_protocol": false,
+    "knowledge_type": "manufacturer_planning_workbook"
+  },
+  "research-epilepsy-2020-open-access.md": {
+    "url": "https://www.nature.com/articles/s41467-020-18752-7",
+    "retrieved": "2026-12-09",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "knowledge_type": "research_publication",
+    "representation": "licensed_article_body_text",
+    "complete_protocol": false,
+    "authors": [
+      "Pfisterer, Ulrich",
+      "Petukhov, Viktor",
+      "Demharter, Samuel",
+      "Meichsner, Johanna",
+      "Thompson, Jonatan J.",
+      "Batiuk, Mykhailo Y.",
+      "Asenjo-Martinez, Andrea",
+      "Vasistha, Navneet A.",
+      "Thakur, Ashish",
+      "Mikkelsen, Jens",
+      "Adorjan, Istvan",
+      "Pinborg, Lars H.",
+      "Pers, Tune H.",
+      "von Engelhardt, Jakob",
+      "Kharchenko, Peter V.",
+      "Khodosevich, Konstantin"
+    ]
+  },
+  "research-pmc9643511-open-access.md": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643511/",
+    "retrieved": "2026-12-09",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "knowledge_type": "research_publication",
+    "representation": "licensed_article_text",
+    "complete_protocol": false,
+    "authors": [
+      "Valeriia Gulaia",
+      "Mikhail Shmelev",
+      "Aleksander Romanishin",
+      "Nikita Shved",
+      "Vladislav Farniev",
+      "Nikolay Goncharov",
+      "Arthur Biktimirov",
+      "Irene Lisa Vargas",
+      "Konstantin Khodosevich",
+      "Alexander Kagansky",
+      "Vadim Kumeiko"
+    ]
+  }
+}
