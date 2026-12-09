@@ -1,0 +1,153 @@
+{
+  "bric-histocore-service.html": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Supplied main content with scripts/navigation removed; wording and tables retained"
+  },
+  "bric-histocore-project-planning.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact panel text; general illustrative workflow distinguished from sample-specific protocol"
+  },
+  "bric-histocore-workflow.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact panel text; general illustrative workflow distinguished from sample-specific protocol"
+  },
+  "equipment-bond-rx.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-visiopharm.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-gemini-as.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-asp300-s.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-kos.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-coverslipper-cr100.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-slideview-vs200.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-nanozoomer-xr.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-microtomes.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-cryostat-cm3050-s.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-tissue-tek-tec5.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "equipment-incubator-th15.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  "bric-histocore-prices.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact price-table values associated with original headers, categories and instruments"
+  },
+  "general-microscopy-modalities.md": {
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts",
+      "https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  "general-multicolour-fluorescence.md": {
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/confocal/bleedthrough",
+      "https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  "general-image-analysis.md": {
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html",
+      "https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  "source-scope-and-known-limits.md": {
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "editorial_source_audit"
+  }
+}

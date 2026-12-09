@@ -1,0 +1,303 @@
+[
+  {
+    "source": "bric-histocore-prices.md — document",
+    "text": "# Histocore prices from the supplied page\n\nSource: BRIC Histology and Microscopy snapshot, page modified 2026-05-05, supplied 2026-12-09. No separate price revision date is stated. Values below retain the original headings, units and user categories.\n\n## Service\n\n- Institute: UCPH internal | Price: 500 DKK\n- Institute: Industry | Price: 1400 DKK\n- Institute: Min cost | Price: 15 min\n\n## Visiopharm software\n\n- Visiopharm software: Access based use | Price: Write email for estimated price\n- Visiopharm software: Service based use | Price: Write email for estimated price\n\n## Consumables\n\n- Consumables: HE staining | Price: 125 DKK pr basket\n- Consumables: Microtomeblades | Price: 30 DKK pr unit\n- Consumables: Slide | Price: 2,5 DKK pr unit\n- Consumables: IHC/IF/RNAScope | Price: Write email for estimated price\n\n## NanoZoomer-XR Digital slide scanner C12000-01 – Hamamatsu\n\n- Institute: UCPH internal 9-16 | Price pr hour: 150 DKK\n- Institute: UCPH internal 16-9 | Price pr hour: 100 DKK\n- Institute: Industry all day | Price pr hour: 200 DKK\n\n## SLIDEVIEW VS200 Universal Whole Slide Imaging Scanner – Olympus\n\n- Institute: UCPH internal | Price pr hour: 320 DKK\n- Institute: External academia | Price pr hour: 640 DKK\n- Institute: Industry | Price pr hour: 1300 DKK\n\n## Microtome/Cryosat\n\n- Institute: External/Industry | Price pr hour: 400 DKK\n\n## Interpretation boundary\n\nThe Service table labels its amount column only \"Price\" and separately states \"Min cost: 15 min\". Unlike the scanner/microtome tables, that heading does not explicitly state a per-hour unit. Confirm the service billing basis instead of assuming it. Software and IHC/IF/RNAScope rows request an emailed estimate; do not invent a numerical price.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact price-table values associated with original headers, categories and instruments"
+  },
+  {
+    "source": "bric-histocore-prices.md — document",
+    "text": "microtome tables, that heading does not explicitly state a per-hour unit. Confirm the service billing basis instead of assuming it. Software and IHC/IF/RNAScope rows request an emailed estimate; do not invent a numerical price.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact price-table values associated with original headers, categories and instruments"
+  },
+  {
+    "source": "bric-histocore-project-planning.md — document",
+    "text": "# How to plan your project\n\nSource: supplied facility snapshot, modified 2026-05-05; supplied 2026-12-09. This is the source description, not a universal tissue-processing protocol.\n\nWe recommend contacting the histocore facility\nat least one month in advance\nof a project deadline to ensure timely completion.\nStep 1:\nContact the histocore facility by e-mail (external users) or PPMS (internal BRIC users)\nStep 2:\nMeet with one of our core facility scientists to plan and align on your project\nStep 3:\nComplete a request sheet outlining the agreed project services\nStep 4:\nYour projected is completed according to your specifications\nThe total expected processing time of steps 1-4 is one month. Longer processing time during peak periods, as main holiday periods may apply.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact panel text; general illustrative workflow distinguished from sample-specific protocol"
+  },
+  {
+    "source": "bric-histocore-service.html — document",
+    "text": "BRIC Histology and Microscopy\nBRIC\nCore Facilities\nHistology and Microscopy\nHistology and Microscopy\nWelcome to the BRIC Histology and Microscopy Core Facility\nRNAScope 3-plex, Mm-POLA2A, Mm-PPIB, Mm-UBC, 3T3 cell pellet.\nThe Histocore facility provides histology services to university departments, hospital-based research groups, and external partners in the medical and pharmaceutical sectors.\nWe offer comprehensive expertise in histology, supporting a wide range of research applications, and actively collaborate with industry partners to develop and test new methods, workflows, and therapeutic approaches.\nDepending on project needs, we perform a variety of stainings, including immunohistochemistry using the fully automated Bond Rx stainer, as well as immunofluorescence (IF) services.\nThe histocore facility is a collaboration between BRIC at the University of Copenhagen and the Finsen Laboratory at Rigshospitalet.\nFor more details, please refer to our workflow, price list, and equipment catalogue.\nHow to plan your project\nWe recommend contacting the histocore facility\nat least one month in advance\nof a project deadline to ensure timely completion.\nStep 1:\nContact the histocore facility by e-mail (external users) or PPMS (internal BRIC users)\nStep 2:\nMeet with one of our core facility scientists to plan and align on your project\nStep 3:\nComplete a request sheet outlining the agreed project services\nStep 4:\nYour projected is completed according to your specifications\nThe total expected processing time of steps 1-4 is one month. Longer processing time during peak periods, as main holiday periods may apply.\nWorkflow\nTissue Collection\nThe process begins with the collection of tissue samples, typically preserved in a fixative solution within a container. This step ensures the preservation of tissue morphology and prevents degradation.\nTissue Processing\nThe fixed tissue is then processed using an automated tissue processor. This machine dehydrates the tissue by passing it",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Supplied main content with scripts/navigation removed; wording and tables retained"
+  },
+  {
+    "source": "bric-histocore-service.html — document",
+    "text": "expected processing time of steps 1-4 is one month. Longer processing time during peak periods, as main holiday periods may apply.\nWorkflow\nTissue Collection\nThe process begins with the collection of tissue samples, typically preserved in a fixative solution within a container. This step ensures the preservation of tissue morphology and prevents degradation.\nTissue Processing\nThe fixed tissue is then processed using an automated tissue processor. This machine dehydrates the tissue by passing it through a series of alcohols and clears it with a solvent e.g. tissue clear, preparing the tissue for embedding.\nTissue Embedding\nAfter processing, the tissue is embedded in paraffin wax using an embedding station. This step solidifies the tissue into a block, which can easily be sectioned for microscopic examination.\nMicrotomy\nThe paraffin embedded tissue block is then sectioned using a microtome. Thin slices of the tissue, usually 3-5 microns, are cut and placed on microscope slides for staining.\nStaining\nTissue slides are stained using, for example, an automated staining machine for Hematoxylin and Eosin (H&E) to highlight various tissue components.\nDepending on the analysis requirements, additional stains can be applied, including immunohistochemical stains, using the fully automated Bond Rx stainer.\nFor simultaneous detection of multiple proteins, fluorescence Multiplex is required, such as assays from SignalStar™, which allows fully automated analysis up to 8-plex.\nAdditionally, RNAscope can be used if the project aims to examine RNA levels, with the possibility of co-detecting both RNA and protein.\nImagining, Quantification and Reporting\nAfter staining, the slides are analyzed using a microscope, often equipped with imaging capabilities. We use the digital slide scanner Nanozoomer, for whole slide imaging.\nThe final images and data from the stained sections are analyzed and interpreted using Visiopharm software, specifically Visiopharm’s AI-powered image analysis platf",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Supplied main content with scripts/navigation removed; wording and tables retained"
+  },
+  {
+    "source": "bric-histocore-service.html — document",
+    "text": "RNAscope can be used if the project aims to examine RNA levels, with the possibility of co-detecting both RNA and protein.\nImagining, Quantification and Reporting\nAfter staining, the slides are analyzed using a microscope, often equipped with imaging capabilities. We use the digital slide scanner Nanozoomer, for whole slide imaging.\nThe final images and data from the stained sections are analyzed and interpreted using Visiopharm software, specifically Visiopharm’s AI-powered image analysis platform.\nThe results are documented in a report, which is used for diagnostic or research purposes.\nService based\nBOND RX Fully Automated Research Stainer\nThe BondRx can be used for complete IHC, RNAScope, FISH, multiplexing and other tests.\nFor immunohistochemical stainings you need to consider the following:\nPretreatment\nAntibody concentration\nSecondary antibody\nDetection system\nManufacturer\n: Leica\nVisiopharm's AI-powered image analysis\nThe final images and data from the stained sections are analyzed and interpreted using Visiopharm software, specifically Visiopharm’s AI-powered image analysis platform. The results are documented in a report, which is used for diagnostic or research purposes.\nEpredia™ Gemini™ AS Automated Slide Stainer\nAutomated HE stainer ensures repeatable HE stainings of high quality.\nManufacturer\n: Epredia\nASP300 S Fully Enclosed Tissue Processor\nFor tissue processing.\nThe tissue must be fixated in PFA in 24 hours, thereafter kept in 70 % ethanol. Bring samples to cupboard in room 3.3.42.\nManufacturer\n: Leica\nAccess\n: Service based\nKOS Rapid multifunctional microwave tissue processor\nFor Antigen retrieval, defalcification.\nManufacturer\n: Milestone\nAccess\n: Service based\nCoverslipper CR 100\nManufacturer\n: Dako\nAccess\n: Service based\nAccess based\nThe following instruments are access-based instruments, which can be booked and used after thorough training from histocore personnel.\nSLIDEVIEW VS200 Universal Whole Slide Imaging Scanner\nThe SLIDEVIEW VS200 system",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Supplied main content with scripts/navigation removed; wording and tables retained"
+  },
+  {
+    "source": "bric-histocore-service.html — document",
+    "text": "upboard in room 3.3.42.\nManufacturer\n: Leica\nAccess\n: Service based\nKOS Rapid multifunctional microwave tissue processor\nFor Antigen retrieval, defalcification.\nManufacturer\n: Milestone\nAccess\n: Service based\nCoverslipper CR 100\nManufacturer\n: Dako\nAccess\n: Service based\nAccess based\nThe following instruments are access-based instruments, which can be booked and used after thorough training from histocore personnel.\nSLIDEVIEW VS200 Universal Whole Slide Imaging Scanner\nThe SLIDEVIEW VS200 system offers high-resolution and high-throughput slide scanning for advanced research applications, such as neuroscience, cancer and stem cell research, and spatial biology.\nWith the flexibility of five imaging modes, multiplexing capabilities, and multiple magnifications, the system delivers outstanding image quality for quantitative analysis.\nManufacturer\n: Olympus\nNanoZoomer-XR Digital slide scanner C12000-01\nManufacturer\n: Hamamatsu\nMicrotomes\nModel:\nHM 355S Automatic Microtome\nManufacturer\n: Thermo scientific\nModel:\nHM 355S Automatic Microtome\nManufacturer\n: Microm\nModel:\nRM2255 Fully Automated Rotary Microtome\nManufacturer:\nLeica\nModel:\nSM2000 R Sliding microtome\nManufacturer:\nLeica\nCM3050 S Research Cryostat\nManufacturer\n: Leica\nTissue-Tek TEC 5 Tissue Embedding Console System\nManufacturer\n: Sakura\nIncubator TH 15\nFor incubating slides, before staining.\nManufacturer:\nBuch & Holm\nPrices\nService\nInstitute | Price\nUCPH internal | 500 DKK\n\nInstitute | Price\nIndustry | 1400 DKK\n\nInstitute | Price\nMin cost | 15 min\n\nInstitute | Price\n |\nVisiopharm software\nVisiopharm software | Price\nAccess based use | Write email for estimated price\n\nVisiopharm software | Price\nService based use | Write email for estimated price\n\nVisiopharm software | Price\n |\nConsumables\nConsumables | Price\nHE staining | 125 DKK pr basket\n\nConsumables | Price\nMicrotomeblades | 30 DKK pr unit\n\nConsumables | Price\nSlide | 2,5 DKK pr unit\n\nConsumables | Price\nIHC/IF/RNAScope | Write email for estimated price\n\nCons",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Supplied main content with scripts/navigation removed; wording and tables retained"
+  },
+  {
+    "source": "bric-histocore-service.html — document",
+    "text": "| Price\nMin cost | 15 min\n\nInstitute | Price\n |\nVisiopharm software\nVisiopharm software | Price\nAccess based use | Write email for estimated price\n\nVisiopharm software | Price\nService based use | Write email for estimated price\n\nVisiopharm software | Price\n |\nConsumables\nConsumables | Price\nHE staining | 125 DKK pr basket\n\nConsumables | Price\nMicrotomeblades | 30 DKK pr unit\n\nConsumables | Price\nSlide | 2,5 DKK pr unit\n\nConsumables | Price\nIHC/IF/RNAScope | Write email for estimated price\n\nConsumables | Price\n |\nInstrument usage\nNanoZoomer-XR Digital slide scanner C12000-01 – Hamamatsu\nInstitute | Price pr hour\nUCPH internal 9-16 | 150 DKK\n\nInstitute | Price pr hour\nUCPH internal 16-9 | 100 DKK\n\nInstitute | Price pr hour\nIndustry all day | 200 DKK\n\nInstitute | Price pr hour\n |\nSLIDEVIEW VS200 Universal Whole Slide Imaging Scanner – Olympus\nInstitute | Price pr hour\nUCPH internal | 320 DKK\n\nInstitute | Price pr hour\nExternal academia | 640 DKK\n\nInstitute | Price pr hour\nIndustry | 1300 DKK\n\nInstitute | Price pr hour\n |\nMicrotome/Cryosat\nInstitute | Price pr hour\nExternal/Industry | 400 DKK\n\nInstitute | Price pr hour\n |\nBooking System\nContact\nHistology and Microscopy\nMail:\nhistocore@finsenlab.dk\nPhone: +45 9356 5859\nBRIC - Biotech Research & Innovation\nCentre Ole Maaløes Vej 5\nDK-2200 Copenhagen\nRoom 3-3-4 (Lab) or\n3.3.25 (Office).\nMia Kristine Høg\nLead Core Facility Scientist\nResearch Biomedical laboratory Scientist\nMail:\nhistocore@finsenlab.dk\nManja Nordberg\nCore Facility Scientist\nMail:\nhistocore@finsenlab.dk\nLars H. Engelholm\nHead of Facility, Group Leader\nMail:\nlhe@finsenlab.dk",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Supplied main content with scripts/navigation removed; wording and tables retained"
+  },
+  {
+    "source": "bric-histocore-service.html — document",
+    "text": "ientist\nMail:\nhistocore@finsenlab.dk\nLars H. Engelholm\nHead of Facility, Group Leader\nMail:\nlhe@finsenlab.dk",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Supplied main content with scripts/navigation removed; wording and tables retained"
+  },
+  {
+    "source": "bric-histocore-workflow.md — document",
+    "text": "# Workflow\n\nSource: supplied facility snapshot, modified 2026-05-05; supplied 2026-12-09. This is the source description, not a universal tissue-processing protocol.\n\nTissue Collection\nThe process begins with the collection of tissue samples, typically preserved in a fixative solution within a container. This step ensures the preservation of tissue morphology and prevents degradation.\nTissue Processing\nThe fixed tissue is then processed using an automated tissue processor. This machine dehydrates the tissue by passing it through a series of alcohols and clears it with a solvent e.g. tissue clear, preparing the tissue for embedding.\nTissue Embedding\nAfter processing, the tissue is embedded in paraffin wax using an embedding station. This step solidifies the tissue into a block, which can easily be sectioned for microscopic examination.\nMicrotomy\nThe paraffin embedded tissue block is then sectioned using a microtome. Thin slices of the tissue, usually 3-5 microns, are cut and placed on microscope slides for staining.\nStaining\nTissue slides are stained using, for example, an automated staining machine for Hematoxylin and Eosin (H&E) to highlight various tissue components.\nDepending on the analysis requirements, additional stains can be applied, including immunohistochemical stains, using the fully automated Bond Rx stainer.\nFor simultaneous detection of multiple proteins, fluorescence Multiplex is required, such as assays from SignalStar™, which allows fully automated analysis up to 8-plex.\nAdditionally, RNAscope can be used if the project aims to examine RNA levels, with the possibility of co-detecting both RNA and protein.\nImagining, Quantification and Reporting\nAfter staining, the slides are analyzed using a microscope, often equipped with imaging capabilities. We use the digital slide scanner Nanozoomer, for whole slide imaging.\nThe final images and data from the stained sections are analyzed and interpreted using Visiopharm software, specifically Visiopharm’s AI-p",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact panel text; general illustrative workflow distinguished from sample-specific protocol"
+  },
+  {
+    "source": "bric-histocore-workflow.md — document",
+    "text": "p to 8-plex.\nAdditionally, RNAscope can be used if the project aims to examine RNA levels, with the possibility of co-detecting both RNA and protein.\nImagining, Quantification and Reporting\nAfter staining, the slides are analyzed using a microscope, often equipped with imaging capabilities. We use the digital slide scanner Nanozoomer, for whole slide imaging.\nThe final images and data from the stained sections are analyzed and interpreted using Visiopharm software, specifically Visiopharm’s AI-powered image analysis platform.\nThe results are documented in a report, which is used for diagnostic or research purposes.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact panel text; general illustrative workflow distinguished from sample-specific protocol"
+  },
+  {
+    "source": "equipment-asp300-s.md — document",
+    "text": "# ASP300 S Fully Enclosed Tissue Processor\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\nservice\n\n## Supplied description\n\nFor tissue processing.\nThe tissue must be fixated in PFA in 24 hours, thereafter kept in 70 % ethanol. Bring samples to cupboard in room 3.3.42.\nManufacturer\n: Leica\nAccess\n: Service based\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-bond-rx.md — document",
+    "text": "# BOND RX Fully Automated Research Stainer\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\nservice\n\n## Supplied description\n\nThe BondRx can be used for complete IHC, RNAScope, FISH, multiplexing and other tests.\nFor immunohistochemical stainings you need to consider the following:\nPretreatment\nAntibody concentration\nSecondary antibody\nDetection system\nManufacturer\n: Leica\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-coverslipper-cr100.md — document",
+    "text": "# Coverslipper CR 100\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\nservice\n\n## Supplied description\n\nManufacturer\n: Dako\nAccess\n: Service based\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-cryostat-cm3050-s.md — document",
+    "text": "# CM3050 S Research Cryostat\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\naccess after training\n\n## Supplied description\n\nManufacturer\n: Leica\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-gemini-as.md — document",
+    "text": "# Epredia™ Gemini™ AS Automated Slide Stainer\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\nservice\n\n## Supplied description\n\nAutomated HE stainer ensures repeatable HE stainings of high quality.\nManufacturer\n: Epredia\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-incubator-th15.md — document",
+    "text": "# Incubator TH 15\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\naccess after training\n\n## Supplied description\n\nFor incubating slides, before staining.\nManufacturer:\nBuch & Holm\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-kos.md — document",
+    "text": "# KOS Rapid multifunctional microwave tissue processor\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\nservice\n\n## Supplied description\n\nFor Antigen retrieval, defalcification.\nManufacturer\n: Milestone\nAccess\n: Service based\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-microtomes.md — document",
+    "text": "# Microtomes\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\naccess after training\n\n## Supplied description\n\nModel:\nHM 355S Automatic Microtome\nManufacturer\n: Thermo scientific\nModel:\nHM 355S Automatic Microtome\nManufacturer\n: Microm\nModel:\nRM2255 Fully Automated Rotary Microtome\nManufacturer:\nLeica\nModel:\nSM2000 R Sliding microtome\nManufacturer:\nLeica\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-nanozoomer-xr.md — document",
+    "text": "# NanoZoomer-XR Digital slide scanner C12000-01\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\naccess after training\n\n## Supplied description\n\nManufacturer\n: Hamamatsu\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-slideview-vs200.md — document",
+    "text": "# SLIDEVIEW VS200 Universal Whole Slide Imaging Scanner\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\naccess after training\n\n## Supplied description\n\nThe SLIDEVIEW VS200 system offers high-resolution and high-throughput slide scanning for advanced research applications, such as neuroscience, cancer and stem cell research, and spatial biology.\nWith the flexibility of five imaging modes, multiplexing capabilities, and multiple magnifications, the system delivers outstanding image quality for quantitative analysis.\nManufacturer\n: Olympus\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-tissue-tek-tec5.md — document",
+    "text": "# Tissue-Tek TEC 5 Tissue Embedding Console System\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\naccess after training\n\n## Supplied description\n\nManufacturer\n: Sakura\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "equipment-visiopharm.md — document",
+    "text": "# Visiopharm's AI-powered image analysis\n\nSource: supplied BRIC Histology and Microscopy page; page modified 2026-05-05, supplied 2026-12-09.\n\n## Access category from the source\n\nservice\n\n## Supplied description\n\nThe final images and data from the stained sections are analyzed and interpreted using Visiopharm software, specifically Visiopharm’s AI-powered image analysis platform. The results are documented in a report, which is used for diagnostic or research purposes.\n\n## Limits of this record\n\nOnly the stated description and access category are documented here. Unlisted accessories, staining compatibility, optical channels, environmental control, software options and current booking availability require confirmation.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "user_supplied_facility_snapshot",
+    "transformation": "Exact instrument panel text with source access category and explicit uncertainty boundary"
+  },
+  {
+    "source": "general-image-analysis.md — document",
+    "text": "# General image analysis: detection, measurement and reproducibility\n\nType: general scientific reference, not confirmation of installed BRIC software.\nPrepared 2026-12-09. Editorial synthesis; facility review pending.\n\n## Images are inputs to measurements\n\nSegmentation identifies objects to measure. Thresholding separates pixels according to intensity; its success depends on image characteristics and assumptions. Selecting a threshold can bias results. An automated threshold is not inherently valid for every image. Inspect whether masks identify the intended objects rather than background or merged neighbours. [1]\n\n## Define and validate the endpoint\n\nCell number, occupied area, fluorescence intensity and individual trajectories are distinct outputs. Define the required output before choosing acquisition and processing. Tracking adds an identity-over-time requirement beyond detecting objects in individual frames; this is a workflow requirement to validate, not an instrument capability inferred from a software name.\n\n## Reproducible reporting\n\nDocument the processing sequence, software, parameters and changes to image data. Preserve access to images and workflows sufficient to understand and reproduce the measurements. Identify machine-learning models and provide appropriate validation examples; attractive output images alone are not validation. [2]\n\n## Sources\n\n[1] Pete Bankhead, Introduction to Bioimage Analysis, Thresholding: https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html\n\n[2] QUAREP-LiMi, Community-developed checklists for publishing images and image analyses: https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html ; associated paper: https://doi.org/10.1038/s41592-023-01987-9",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html",
+      "https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-image-analysis.md — document",
+    "text": "sing/3-thresholding/thresholding.html\n\n[2] QUAREP-LiMi, Community-developed checklists for publishing images and image analyses: https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html ; associated paper: https://doi.org/10.1038/s41592-023-01987-9",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html",
+      "https://quarep-limi.github.io/WG12_checklists_for_image_publishing/intro.html"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-microscopy-modalities.md — document",
+    "text": "# General microscopy: modality and objective selection\n\nType: general scientific reference, not a BRIC instrument specification.\nPrepared 2026-12-09. Editorial synthesis; facility review pending.\n\n## Optical sectioning and contrast\n\nWidefield fluorescence collects signal originating at different depths. Out-of-focus fluorescence can obscure the structures being measured. Confocal spatial filtering suppresses out-of-focus contributions and enables optical sections and z-series. The need for depth discrimination, not the mere presence of multiple labels, is the relevant distinction. Neither technique is universally preferable for every sample. [1]\n\n## Resolution, collection efficiency and viability\n\nObjective numerical aperture affects resolution and collection of fluorescence. Magnification alone is not a resolution specification. For live imaging, acquisition speed, detector sensitivity and preservation of the specimen must be balanced; collecting excessive spatial or temporal detail can increase illumination without improving the required measurement. [2]\n\n## Turning principles into a local choice\n\nDescribe the structure to resolve, need for optical sections, sample geometry and intended measurement. Then consult the local instrument record for installed objectives, detectors, holders and operating restrictions. A technique description does not establish that a particular BRIC instrument has an accessory or supports a service.\n\n## Sources\n\n[1] Nikon MicroscopyU, Introductory Confocal Concepts: https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts\n\n[2] Nikon MicroscopyU, Optical System and Detector Requirements for Live-Cell Imaging: https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts",
+      "https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-microscopy-modalities.md — document",
+    "text": "Confocal Concepts: https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts\n\n[2] Nikon MicroscopyU, Optical System and Detector Requirements for Live-Cell Imaging: https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://www.microscopyu.com/techniques/confocal/introductory-confocal-concepts",
+      "https://www.microscopyu.com/applications/live-cell-imaging/optical-system-and-detector-requirements-for-live-cell-imaging"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-multicolour-fluorescence.md — document",
+    "text": "# General multicolour fluorescence: compatibility and controls\n\nType: general scientific reference, not a BRIC filter configuration.\nPrepared 2026-12-09. Editorial synthesis; facility review pending.\n\n## Spectra and acquisition\n\nEvaluate excitation, emission and detection windows together. Broad spectral tails can produce unwanted signal in another channel. A channel label is not sufficient evidence of clean separation. Sequential excitation/detection and adjusted collection windows can reduce interference, but do not guarantee its elimination. Signal in a merged image can otherwise be mistaken for biological overlap. [1]\n\n## Controls and interpretation\n\nAcquire separately labelled controls with the relevant channels to assess contamination. Background and autofluorescence must also be assessed. Spectral unmixing is an additional method, not an automatic remedy: reference spectra, acquisition consistency and adequate signal are important. [1,2]\n\n## Decision boundary\n\nSeparate three questions: can the instrument excite and detect the labels; can it separate them adequately for the intended measurement; and is the local workflow appropriate? A nominal spectral match alone answers none of these completely. Suitable controls and actual local settings determine how confidently quantitative or localization claims can be made.\n\n## Sources\n\n[1] Evident, Spectral Bleed-Through Artifacts in Confocal Microscopy: https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/confocal/bleedthrough\n\n[2] Nikon MicroscopyU, Spectral Imaging and Linear Unmixing: https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/confocal/bleedthrough",
+      "https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "general-multicolour-fluorescence.md — document",
+    "text": "es/confocal/bleedthrough\n\n[2] Nikon MicroscopyU, Spectral Imaging and Linear Unmixing: https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing",
+    "knowledge_type": "general_reference",
+    "review_status": "pending_facility_review",
+    "prepared": "2026-12-09",
+    "source_urls": [
+      "https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/confocal/bleedthrough",
+      "https://www.microscopyu.com/techniques/confocal/spectral-imaging-and-linear-unmixing"
+    ],
+    "provenance": "Original editorial synthesis; not a verbatim extraction or a local instrument specification",
+    "retrieved": "2026-12-09"
+  },
+  {
+    "source": "source-scope-and-known-limits.md — document",
+    "text": "# Histocore source scope and limits\n\nThe supplied HTML snapshot was received 2026-12-09. Page metadata reports modification on 2026-05-05. It describes local services and equipment but is not a live booking record or a complete set of laboratory protocols.\n\nThe page distinguishes service-based equipment from access-based equipment requiring thorough training by Histocore staff. Do not equate physical presence with independent user access.\n\nThe ASP300 S panel states PFA fixation for 24 hours, then 70% ethanol and delivery to room 3.3.42. These are source-specific submission instructions, not a universal fixation recommendation for every tissue, assay or downstream technique. Confirm suitability with the facility before applying them to a new project.\n\nThe general workflow describes typical 3–5 micrometre sections and a multiplex example up to 8-plex. Those examples are not guaranteed optimal settings for every sample or target.\n\nThe VS200 description mentions five imaging modes without enumerating the actual installed channels or configurations. No spectral compatibility should be invented from that statement.\n\nThe source uses wording about diagnostic or research reporting; it does not establish clinical diagnostic accreditation or authorize the chatbot to give patient-specific diagnoses.\n\nAn expected processing period of about one month is stated, with possible longer times in peak/holiday periods. It is not a guaranteed deadline.\n\nThe Service price column has no explicit per-hour heading. Some services require an emailed estimate. Preserve the distinction from the instrument tables, which explicitly state hourly prices.\n\nThe only external operational content link is the PPMS booking page. No downloadable protocol, request sheet, manufacturer manual or other document link was supplied. The booking page was not submitted or used to make a reservation.\n\nGeneral microscopy documents explain scientific principles; they do not prove installed accessories or validated loc",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "editorial_source_audit"
+  },
+  {
+    "source": "source-scope-and-known-limits.md — document",
+    "text": "-hour heading. Some services require an emailed estimate. Preserve the distinction from the instrument tables, which explicitly state hourly prices.\n\nThe only external operational content link is the PPMS booking page. No downloadable protocol, request sheet, manufacturer manual or other document link was supplied. The booking page was not submitted or used to make a reservation.\n\nGeneral microscopy documents explain scientific principles; they do not prove installed accessories or validated local workflows. Source wording and model/manufacturer spellings have not been silently corrected.",
+    "url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+    "retrieved": "2026-12-09",
+    "page_modified": "2026-05-05",
+    "source_type": "editorial_source_audit"
+  }
+]

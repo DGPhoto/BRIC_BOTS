@@ -1,0 +1,12 @@
+{
+  "name": "Histology and Microscopy",
+  "description": "Explore Histocore tissue processing, staining, slide scanning, image analysis and project planning.",
+  "scope": "BRIC and Finsen Laboratory Histology and Microscopy Core Facility (Histocore); tissue processing, embedding, microtomy, cryosectioning, H&E, IHC, immunofluorescence, RNAscope, multiplex staining, digital slide scanning, Visiopharm analysis, local equipment access, training, project planning, documented prices and contacts.",
+  "access": "public",
+  "daily_requests": 100,
+  "prompts": [
+    "How should I plan a Histocore project?",
+    "Which tissue-processing, staining and imaging services are available?",
+    "Which instruments can I use after training, and what are the documented costs?"
+  ]
+}

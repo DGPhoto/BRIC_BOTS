@@ -277,6 +277,10 @@ The microscopy assistants include general scientific guides alongside local faci
 
 A dedicated public assistant is available after deployment at `/bots/single-cells`. Its knowledge base includes the supplied facility information, technology and price cards, existing PDF protocols and linked-resource content. See [Single Cell Genomics knowledge and resource report](docs/SINGLE-CELLS.md) for provenance, representations and version ambiguities.
 
+## Histology and Microscopy assistant
+
+The Histocore assistant is available after deployment at `/bots/histocore`. It covers tissue processing, staining, slide scanning, image analysis and project planning, distinguishing service-based work from access after training. See [Histocore knowledge and source notes](docs/HISTOCORE.md).
+
 ## Further documentation
 
 - [Content management guide](docs/BOT-MANAGEMENT.md): detailed menu instructions and troubleshooting.

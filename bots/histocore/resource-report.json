@@ -1,0 +1,19 @@
+{
+  "collected": "2026-12-09",
+  "root_page_url": "https://www.bric.ku.dk/core-facilities/histology-and-microscopy/",
+  "page_modified": "2026-05-05",
+  "supplied_html_sha256": "b75053a0db495bc891a737469b8d24819f187c4d4d395fb554d02f93cc1f6f6a",
+  "linked_documents_found": 0,
+  "booking_links": [
+    {
+      "label": "Booking System",
+      "url": "https://ppms.eu/bric-ku/?MicroHisto"
+    }
+  ],
+  "retrieval_note": "The supplied main content contains only a PPMS operational booking link and email links. No additional public document links were present; no reservation or email action was performed.",
+  "general_reference_files": [
+    "general-microscopy-modalities.md",
+    "general-multicolour-fluorescence.md",
+    "general-image-analysis.md"
+  ]
+}
