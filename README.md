@@ -285,3 +285,19 @@ The Histocore assistant is available after deployment at `/bots/histocore`. It c
 
 - [Content management guide](docs/BOT-MANAGEMENT.md): detailed menu instructions and troubleshooting.
 - [Technical guide](docs/INSTALLATION.md): hosting, restricted bots, deployments, retention, backups, and operating limits.
+
+## Website appearance
+
+The assistant directory and conversation pages use a shared stylesheet at
+`web/assets/bric.css`. It follows the BRIC/KU website's Open Sans typography,
+KU red (`#901a1e`), grey utility bar and restrained card layout. Update the CSS
+variables at the top of that file to change the palette. The conversation theme
+is configured separately in `web/chat.html` because ChatKit renders its own UI.
+
+The local KU mark (`web/assets/ku-sund.svg`) and externally loaded Open Sans fonts
+come from the same [KU website assets](https://github.com/ku-kom/bootstrap/tree/294f7fa35a686a0c662e08655a7319ee8ca836ae/docs)
+referenced by the BRIC page source. Font URLs are pinned to that revision and use
+system fallbacks if unavailable. The full KU Bootstrap stylesheet is not needed.
+
+Publish appearance changes with `npm run deploy` after the normal checks; no
+knowledge-base reindexing or database migration is required.

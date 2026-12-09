@@ -164,3 +164,17 @@ test('restricted keys are enforced and rotation revokes sessions',async()=>{
   await assert.rejects(()=>session(authenticated,bot,{...env,BOT_INTERNAL_ACCESS_KEY:'a-rotated-internal-key'}),/Start a session/);
   await assert.rejects(()=>session(authenticated,{...bot,id:'other'},env),/Start a session/);
 });
+
+
+test('branding assets are served without exposing other files',async()=>{
+  for(const path of ['/assets/bric.css','/assets/ku-sund.svg']){
+    const response=await mf.dispatchFetch(origin+path);
+    assert.equal(response.status,200,path);
+    assert.equal(response.headers.get('X-Content-Type-Options'),'nosniff');
+    assert.equal(await response.text(),'test asset');
+    assert.equal((await mf.dispatchFetch(origin+path,{method:'HEAD'})).status,200);
+  }
+  for(const path of ['/assets/private.txt','/src/index.ts','/chat.html','/bots/not-a-bot']){
+    assert.equal((await mf.dispatchFetch(origin+path)).status,404,path);
+  }
+});

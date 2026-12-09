@@ -1,0 +1,222 @@
+@font-face{font-family:"Open Sans";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/ku-kom/bootstrap@294f7fa35a686a0c662e08655a7319ee8ca836ae/docs/dist/fonts/open-sans-v23-latin-ext_latin-400.woff2") format("woff2")}
+
+@font-face{font-family:"Open Sans";
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/ku-kom/bootstrap@294f7fa35a686a0c662e08655a7319ee8ca836ae/docs/dist/fonts/open-sans-v23-latin-ext_latin-600.woff2") format("woff2")}
+
+@font-face{font-family:"Open Sans";
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/ku-kom/bootstrap@294f7fa35a686a0c662e08655a7319ee8ca836ae/docs/dist/fonts/open-sans-v23-latin-ext_latin-700.woff2") format("woff2")}
+
+/* KU/BRIC reference: ku-kom/bootstrap, revision 294f7fa. Keep these shared
+   styles separate from the knowledge base and ChatKit's internal styling. */
+:root{--accent:#901a1e;
+  --accent-hover:#7b161a;
+  --ink:#252525;
+  --muted:#595959;
+  --line:#d5d5d5;
+  --paper:#fff;
+  --background:#f8f8f8}
+
+*{box-sizing:border-box}
+body{margin:0;
+  background:var(--background);
+  color:var(--ink);
+  font:16px/1.6 "Open Sans",Helvetica,Arial,sans-serif}
+a{color:var(--accent);
+  text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2c6694;
+  outline-offset:4px}
+button,input{font:inherit}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,100%);
+  margin-inline:auto;
+  padding-inline:28px}
+.skip-link{position:absolute;
+  left:16px;
+  top:-100px;
+  z-index:10;
+  background:white;
+  padding:12px}
+.skip-link:focus{top:8px}
+.utility{background:#757575;
+  color:white;
+  font-size:12px;
+  letter-spacing:.3px}
+.utility .wrap{display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding-block:5px}
+.utility a{color:white;
+  text-decoration:none}
+.utility a:hover{text-decoration:underline}
+.masthead{background:white;
+  border-bottom:3px solid var(--accent)}
+.brand{display:flex;
+  gap:24px;
+  align-items:center;
+  padding-block:24px;
+  text-decoration:none;
+  color:var(--ink);
+  width:fit-content;
+  max-width:100%}
+.brand:hover{color:var(--ink)}
+.brand img{width:53px;
+  height:72px;
+  flex-shrink:0}
+.brand-text{border-left:1px solid var(--line);
+  padding-left:24px;
+  display:grid;
+  line-height:1.4}
+.brand-name{font-size:29px;
+  font-weight:600;
+  letter-spacing:1px}
+.brand-description{font-size:15px;
+  letter-spacing:.3px}
+.breadcrumb{font-size:14px;
+  color:var(--muted);
+  padding-block:18px}
+.breadcrumb a{color:var(--muted)}
+.page-intro{padding:24px 0 30px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:28px}
+.eyebrow{font-size:13px;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:0 0 10px}
+h1{font-size:clamp(28px,4vw,38px);
+  font-weight:600;
+  line-height:1.25;
+  margin:0 0 18px}
+h2{font-size:23px;
+  font-weight:600;
+  line-height:1.35}
+.intro{max-width:760px;
+  margin:0;
+  color:var(--muted);
+  font-size:18px}
+.section-label{font-size:18px;
+  margin:0 0 18px}
+#bots{display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  padding-bottom:48px}
+.bot-card{background:white;
+  border:1px solid var(--line);
+  border-top:4px solid var(--accent);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  text-decoration:none;
+  color:var(--ink);
+  min-height:250px;
+  transition:border-color .15s,background .15s}
+.bot-card:hover{color:var(--ink);
+  border-color:var(--accent);
+  background:#fcfcfc}
+.bot-card h2{margin:0 0 12px;
+  color:var(--accent)}
+.bot-card:hover h2{text-decoration:underline;
+  text-underline-offset:4px}
+.bot-card p{margin:0 0 24px;
+  color:var(--muted);
+  overflow-wrap:anywhere}
+.bot-card span{margin-top:auto;
+  color:var(--accent);
+  font-weight:600;
+  font-size:14px}
+.site-footer{border-top:1px solid var(--line);
+  background:#eee;
+  color:var(--muted);
+  font-size:14px}
+.site-footer .wrap{display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px 24px;
+  padding-block:22px}
+.site-footer p{margin:0}
+.chat-page .brand{padding-block:14px}
+.chat-page .brand img{width:39px;
+  height:53px}
+.chat-page .brand-name{font-size:24px}
+.chat-page .breadcrumb{padding-block:14px}
+.chat-heading{font-size:24px;
+  margin:0 0 14px}
+.chat-main{padding-bottom:20px}
+#status{color:var(--muted);
+  margin:0 0 16px}
+#status:empty{display:none}
+openai-chatkit{display:block;
+  height:calc(100dvh - 295px);
+  min-height:440px;
+  background:white;
+  border:1px solid var(--line);
+  border-top:3px solid var(--accent);
+  border-radius:0}
+.chat-note{font-size:13px;
+  line-height:1.5;
+  color:var(--muted);
+  margin:12px 0 0}
+#login{padding:28px;
+  background:white;
+  border:1px solid var(--line);
+  margin-bottom:20px;
+  max-width:560px}
+#login label{display:block;
+  font-weight:600;
+  margin-bottom:16px}
+#key{display:block;
+  width:100%;
+  margin-top:8px;
+  border:1px solid #757575;
+  padding:10px;
+  background:white;
+  border-radius:0}
+button{background:var(--accent);
+  color:white;
+  border:0;
+  padding:10px 24px;
+  cursor:pointer;
+  font-weight:600}
+button:hover{background:var(--accent-hover)}
+
+@media(max-width:900px){#bots{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:600px){.wrap{padding-inline:18px}
+.utility .wrap{font-size:11px;
+  gap:10px}
+.brand{gap:16px;
+  padding-block:20px}
+.brand-text{padding-left:16px}
+.brand-description{font-size:13px}
+.brand-name{font-size:26px}
+.brand img{width:42px;
+  height:57px}
+.page-intro{padding-top:16px}
+.intro{font-size:16px}
+#bots{grid-template-columns:1fr;
+  gap:18px}
+.bot-card{min-height:200px;
+  padding:22px}
+.chat-page .brand-description{font-size:12px}
+.chat-heading{font-size:22px}
+openai-chatkit{height:calc(100dvh - 285px);
+  min-height:420px}
+.chat-note{font-size:12px}
+}
+
+@media(prefers-reduced-motion:reduce){.bot-card{transition:none}
+}
+

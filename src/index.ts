@@ -175,7 +175,7 @@ export default {
       else if(/^\/bots\/[a-z0-9-]+$/.test(path)){
         if(!bots[path.split('/').at(-1)!])throw new HttpError(404,'Bot not found');
         path='/chat.html';
-      } else throw new HttpError(404,'Not found');
+      } else if(!['/assets/bric.css','/assets/ku-sund.svg'].includes(path)) throw new HttpError(404,'Not found');
       const assetUrl=new URL(req.url);assetUrl.pathname=path;
       const response=await env.ASSETS.fetch(new Request(assetUrl,req));
       const headers=new Headers(response.headers);

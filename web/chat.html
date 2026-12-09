@@ -1,9 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRIC assistant</title>
-<script src="https://cdn.platform.openai.com/deployments/chatkit/chatkit.js" async></script>
-<style>*{box-sizing:border-box}body{margin:0;color:#222b32;font:16px/1.5 system-ui,sans-serif;background:#f5f7f8}header{padding:16px 24px;background:white;border-bottom:1px solid #d5dde2}header a{color:#9c253e}h1{font-size:22px;margin:6px 0}main{max-width:1050px;margin:auto;padding:16px}#status{color:#52616c}openai-chatkit{display:block;height:calc(100dvh - 200px);min-height:400px;border:1px solid #d5dde2;border-radius:12px;background:white}form{background:white;padding:24px;border-radius:12px}input,button{padding:10px;font:inherit}button{background:#9c253e;border:0;color:white;border-radius:6px;cursor:pointer}footer{font-size:13px;color:#52616c;padding-top:10px}[hidden]{display:none!important}</style></head>
-<body><header><a href="/">All assistants</a><h1 id="name">BRIC assistant</h1></header><main><p id="status" role="status">Connecting…</p>
-<form id="login" hidden><label>Access key <input id="key" type="password" autocomplete="current-password" required></label> <button>Continue</button></form>
-<openai-chatkit id="chat" hidden></openai-chatkit><footer>Check experiment requirements and current prices with the facility. Please avoid personal or sensitive research data.</footer></main>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRIC assistant</title><link rel="stylesheet" href="/assets/bric.css"><script src="https://cdn.platform.openai.com/deployments/chatkit/chatkit.js" async></script></head>
+<body class="chat-page"><a class="skip-link" href="#main">Skip to content</a>
+<div class="utility"><div class="wrap"><a href="https://www.ku.dk/english/">University of Copenhagen</a><a href="https://www.bric.ku.dk/">BRIC website</a></div></div>
+<header class="masthead"><div class="wrap"><a class="brand" href="/" aria-label="BRIC assistants home"><img src="/assets/ku-sund.svg" alt="" width="53" height="72"><span class="brand-text"><span class="brand-name">BRIC</span><span class="brand-description">Biotech Research &amp; Innovation Centre</span></span></a></div></header>
+<main class="wrap chat-main" id="main"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">All assistants</a> / <span aria-current="page">Conversation</span></nav><h1 class="chat-heading" id="name">BRIC assistant</h1>
+<p id="status" role="status">Connecting…</p><form id="login" hidden><label for="key">Access key<input id="key" type="password" autocomplete="current-password" required></label><button type="submit">Continue</button></form>
+<openai-chatkit id="chat" hidden></openai-chatkit><p class="chat-note">Check experiment requirements and current prices with the facility. Please avoid personal or sensitive research data.</p></main>
 <script>
 const botId=location.pathname.split('/').filter(Boolean).at(-1);
 const base='/api/bots/'+encodeURIComponent(botId);
@@ -17,7 +19,7 @@ async function connect(accessKey){
  await Promise.race([customElements.whenDefined('openai-chatkit'),new Promise((_,reject)=>setTimeout(()=>reject(Error('Chat component failed to load.')),20000))]);
  chat.setOptions({
   api:{url:base+'/chatkit',domainKey:bot.domainKey,fetch:(url,init)=>fetch(url,{...init,credentials:'same-origin'})},
-  theme:{colorScheme:'light',radius:'round'},
+  theme:{colorScheme:'light',radius:'sharp',color:{accent:{primary:'#901a1e',level:2}},typography:{baseSize:16,fontFamily:'Open Sans, Helvetica, Arial, sans-serif',fontSources:[400,600,700].map(weight=>({family:'Open Sans',weight,style:'normal',display:'swap',src:'https://cdn.jsdelivr.net/gh/ku-kom/bootstrap@294f7fa35a686a0c662e08655a7319ee8ca836ae/docs/dist/fonts/open-sans-v23-latin-ext_latin-'+weight+'.woff2'}))}},
   threadItemActions:{feedback:false,retry:false},
   header:{title:{enabled:true,text:bot.name}},
   startScreen:{greeting:bot.description,prompts:bot.prompts.map(p=>({label:p,prompt:p}))},
