@@ -7,7 +7,7 @@ export interface Env {
   DB:D1Database; ASSETS:Fetcher;
   SESSION_SECRET:string; APP_ORIGIN:string; OPENAI_API_KEY?:string; OPENAI_MODEL:string;
   OPENAI_BASE_URL?:string; CHATKIT_DOMAIN_KEY?:string; DEMO_MODE?:string;
-  REASONING_EFFORT?:string; INSPECTION_MAX_OUTPUT_TOKENS?:string; ANSWER_MAX_OUTPUT_TOKENS?:string;
+  INSPECTION_REASONING_EFFORT?:string; REASONING_EFFORT?:string; INSPECTION_MAX_OUTPUT_TOKENS?:string; ANSWER_MAX_OUTPUT_TOKENS?:string;
   RESPONSE_TIMEOUT_SECONDS?:string; BOT_DAILY_LIMIT?:string; [key:string]:unknown;
 }
 export interface Context {bot:Bot; owner:string}

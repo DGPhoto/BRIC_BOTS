@@ -10,7 +10,7 @@
 const botId=location.pathname.split('/').filter(Boolean).at(-1);
 const base='/api/bots/'+encodeURIComponent(botId);
 const status=document.querySelector('#status'),login=document.querySelector('#login'),chat=document.querySelector('#chat');
-let bot;
+let bot,lastReference='';
 async function connect(accessKey){
  const res=await fetch(base+'/session',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:accessKey})});
  if(!res.ok){status.textContent=res.status===401?'Enter a valid access key.':'Unable to start a session. Check the server configuration.';return;}
@@ -18,11 +18,11 @@ async function connect(accessKey){
  if(!bot.domainKey){status.textContent='ChatKit domain registration is required. Set CHATKIT_DOMAIN_KEY on the server.';return;}
  await Promise.race([customElements.whenDefined('openai-chatkit'),new Promise((_,reject)=>setTimeout(()=>reject(Error('Chat component failed to load.')),20000))]);
  chat.setOptions({
-  api:{url:base+'/chatkit',domainKey:bot.domainKey,fetch:(url,init)=>fetch(url,{...init,credentials:'same-origin'})},
+  api:{url:base+'/chatkit',domainKey:bot.domainKey,fetch:async(url,init)=>{const response=await fetch(url,{...init,credentials:'same-origin'});lastReference=response.headers.get('X-Request-ID')||'';return response;}},
   theme:{colorScheme:'light',radius:'sharp',color:{accent:{primary:'#901a1e',level:2}},typography:{baseSize:16,fontFamily:'Open Sans, Helvetica, Arial, sans-serif',fontSources:[400,600,700].map(weight=>({family:'Open Sans',weight,style:'normal',display:'swap',src:'https://cdn.jsdelivr.net/gh/ku-kom/bootstrap@294f7fa35a686a0c662e08655a7319ee8ca836ae/docs/dist/fonts/open-sans-v23-latin-ext_latin-'+weight+'.woff2'}))}},
   threadItemActions:{feedback:false,retry:false},
   header:{title:{enabled:true,text:bot.name}},
-  startScreen:{greeting:bot.description,prompts:bot.prompts.map(p=>({label:p,prompt:p}))},
+  startScreen:{greeting:bot.description,prompts:[]},
   composer:{placeholder:'Ask about '+bot.name,attachments:{enabled:false}},
   disclaimer:{text:'Answers are based on the configured BRIC reference documents.'}
  });
@@ -32,5 +32,6 @@ fetch(base).then(async r=>{if(!r.ok)throw Error('Assistant not found.');bot=awai
  if(bot.access==='restricted'){login.hidden=false;status.textContent='This assistant requires an access key.';}else await connect('');
 }).catch(e=>status.textContent=e.message);
 login.addEventListener('submit',e=>{e.preventDefault();connect(document.querySelector('#key').value).catch(e=>status.textContent=e.message);document.querySelector('#key').value='';});
-chat.addEventListener('chatkit.error',()=>status.textContent='The response could not be completed. Refresh the page or try again later.');
+chat.addEventListener('chatkit.response.start',()=>{status.textContent='';});
+chat.addEventListener('chatkit.error',()=>{status.textContent='A technical problem interrupted the request. Please try again. If it persists, contact the facility.'+(lastReference?' Reference: '+lastReference:'');});
 </script></body></html>

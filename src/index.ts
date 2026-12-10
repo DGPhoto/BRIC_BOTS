@@ -1,3 +1,4 @@
+import {failureDetails,failureMessage} from './diagnostics';
 import {generationSettings} from './settings';
 import bundle from '../generated/bots.json';
 import {Bot,Env,HttpError,Item} from './types';
@@ -88,6 +89,7 @@ async function chat(req:Request,env:Env,bot:Bot,ctx:ExecutionContext) {
     created_at:new Date().toISOString(),type:'user_message',
     content:[{type:'input_text',text}],attachments:[],inference_options:{}};
   try {await store.save(item,lock)} catch(error){await store.release(thread.id,lock);throw error}
+  const reference=crypto.randomUUID(),started=Date.now();
   const stream=new TransformStream<Uint8Array,Uint8Array>(),writer=stream.writable.getWriter();
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),generationSettings(env).timeoutMs);
   async function emit(event:unknown) {
@@ -126,12 +128,14 @@ async function chat(req:Request,env:Env,bot:Bot,ctx:ExecutionContext) {
       }
       await store.save(output,lock);
       await emit({type:'thread.item.done',item:output});
-    } catch {
+    } catch(error) {
+      const failure=failureDetails(error,controller.signal.aborted);
+      console.error(JSON.stringify({event:'chat_failure',reference,bot:bot.id,...failure,elapsed_ms:Date.now()-started}));
       controller.abort();
       // No raw provider errors, prompts or credentials are logged or sent.
       try {
         if(output)await emit({type:'thread.item.removed',item_id:output.id});
-        await emit({type:'error',code:'custom',message:'The response could not be completed. Please try again.',allow_retry:false});
+        await emit({type:'error',code:'custom',message:failureMessage(failure.code,failure.status,reference),allow_retry:false});
       } catch {/* Client disconnected. */}
     } finally {
       clearInterval(heartbeat);clearTimeout(timeout);controller.abort();
@@ -141,7 +145,7 @@ async function chat(req:Request,env:Env,bot:Bot,ctx:ExecutionContext) {
   })();
   ctx.waitUntil(task);
   return new Response(stream.readable,{headers:{
-    'Content-Type':'text/event-stream','Cache-Control':'no-store',
+    'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Request-ID':reference,
     'X-Content-Type-Options':'nosniff'
   }});
 }
@@ -149,7 +153,7 @@ export default {
   async fetch(req:Request,env:Env,ctx:ExecutionContext):Promise<Response> {
     try {
       const url=new URL(req.url);
-      if(url.pathname==='/health')return json({status:'ok',runtime:'cloudflare-workers',model:env.OPENAI_MODEL,retrieval:'expanded-context-v1',generation:generationSettings(env)});
+      if(url.pathname==='/health')return json({status:'ok',runtime:'cloudflare-workers',model:env.OPENAI_MODEL,retrieval:'adaptive-inspection-v2',generation:generationSettings(env)});
       if(url.pathname==='/api/bots'&&req.method==='GET')
         return json(Object.values(bots).filter(b=>b.access==='public').map(details));
       const match=url.pathname.match(/^\/api\/bots\/([a-z0-9-]+)(?:\/(session|chatkit))?$/);

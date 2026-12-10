@@ -81,11 +81,12 @@ test('Workers, D1 and ChatKit streaming entry point',async()=>{
   assert.equal((await post('flow',create())).status,401);
   const response=await post('flow',create(),cookie);
   assert.equal(response.status,200);
+  assert.match(response.headers.get('X-Request-ID')||'',/^[a-f0-9-]{36}$/);
   const stream=events(await response.text());
   const thread=stream[0].thread.id;
   assert.ok(stream.some(e=>e.type==='thread.item.updated'));
   assert.equal(stream.at(-1).type,'thread.item.done');
-  assert.equal(calls.length,4);
+  assert.equal(calls.length,2);
   assert.equal(calls[0].store,false);
   assert.match(String(calls[1].instructions),/antibod/i);
   const stored=await (await post('flow',{type:'threads.get_by_id',params:{thread_id:thread}},cookie)).json() as any;
@@ -119,6 +120,8 @@ test('failed upstream stream is not saved as a completed response',async()=>{
   const cookie=await login();
   const stream=events(await (await post('flow',create(),cookie)).text());
   assert.equal(stream.at(-1).type,'error');
+  assert.match(stream.at(-1).message,/technical problem/);
+  assert.match(stream.at(-1).message,/reference [a-f0-9-]{36}/);
   const data=await (await post('flow',{type:'items.list',params:{thread_id:stream[0].thread.id}},cookie)).json() as any;
   assert.equal(data.data.length,1);
   failStream=false;

@@ -4,6 +4,7 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-07-30",
   "workers_dev": true,
+  "observability": {"enabled": true, "head_sampling_rate": 1},
 
   "build": {
     "command": "node scripts/build.mjs"
@@ -32,7 +33,8 @@
     "BOT_DAILY_LIMIT": "1000",
     "DEMO_MODE": "0",
     "REASONING_EFFORT": "high",
-    "INSPECTION_MAX_OUTPUT_TOKENS": "12000",
+    "INSPECTION_REASONING_EFFORT": "low",
+    "INSPECTION_MAX_OUTPUT_TOKENS": "4000",
     "ANSWER_MAX_OUTPUT_TOKENS": "25000",
     "RESPONSE_TIMEOUT_SECONDS": "300"
   }

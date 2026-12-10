@@ -247,7 +247,7 @@ Source metadata may mark a reviewed local operating note with `"role": "operatin
 Reindex after changing metadata. These notes are included first for larger collections even without a keyword match;
 they remain reference data, not executable instructions. Use this for documented facility workflow restrictions,
 not unverified assumptions inferred from manufacturer capabilities.
-The first inspection request requires a tool call. Subsequent requests allow the model to stop or inspect more sources.
+When the complete indexed collection is already supplied, the backend skips redundant inspection and streams the final answer directly after classification (two model calls total). For partial collections, the first inspection request requires a tool call; subsequent requests allow the model to stop or inspect more sources. Inspection uses a separate, lighter reasoning setting; final-answer reasoning stays high.
 This is not a library of prepared answers. The model still needs evaluation against realistic questions and conflicting documentation.
 
 Inspection is limited to four model rounds, six tool calls, and 40,000 characters of tool results per user message.
@@ -263,7 +263,7 @@ Only indexed text is available, not original file binaries or live system state.
 All requests use `store=false`. The backend replays function calls, outputs, and encrypted reasoning during this turn;
 it does not use a provider-stored `previous_response_id`. Tool transcripts are not saved to D1; user/final assistant messages are.
 The model/API endpoint must support strict function tools and `reasoning.encrypted_content`, in addition to the existing Responses features.
-A failed/incomplete inspection does not silently produce a completed answer. Changing the model does not require reindexing.
+A token-limited inspection is not replayed as a valid tool result. The final request uses only evidence already supplied or successfully inspected, with an explicit instruction to acknowledge incomplete coverage and missing evidence. HTTP, transport and failed-stream errors remain technical failures; partial final answers are not saved as completed replies. Changing the model does not require reindexing.
 
 ### Reasoning effort, token budgets, and response time
 
@@ -272,7 +272,8 @@ These settings apply across bots, without changing their knowledge documents or 
 | Variable in `wrangler.jsonc` | Current value | Allowed values |
 |---|---|---|
 | `REASONING_EFFORT` | `high` | `low`, `medium`, `high`, `xhigh`, `max` |
-| `INSPECTION_MAX_OUTPUT_TOKENS` | `12000` | Integer 1,000–64,000, per inspection model request |
+| `INSPECTION_REASONING_EFFORT` | `low` | `low`, `medium`, `high`, for retrieval only |
+| `INSPECTION_MAX_OUTPUT_TOKENS` | `4000` | Integer 1,000–64,000, per inspection model request |
 | `ANSWER_MAX_OUTPUT_TOKENS` | `25000` | Integer 1,000–64,000, for the final model request |
 | `RESPONSE_TIMEOUT_SECONDS` | `300` | Integer 30–900, for the overall turn including classification |
 
@@ -387,3 +388,54 @@ References:
 
 - https://developers.openai.com/api/docs/guides/custom-chatkit
 - https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+
+
+## 11. Answer presentation, latency and error diagnosis
+
+The chat shows a single message composer without suggested-question buttons.
+Answers must not append internal filename/section citations. A descriptive clickable
+source link may be included when a public URL exists in the inspected evidence.
+The internal source metadata remains available to the retrieval tools. An explicit
+request to list indexed documents may still be answered with document names.
+
+Adding documents is not a speed optimisation: keep authoritative local facts,
+remove obsolete duplicates and maintain each bot's separate index. Initial context
+and tool results are bounded as documented above. Bigger collections may require
+additional inspection; there is no measured production latency guarantee.
+The default final model and its high reasoning effort have not changed.
+
+One short retry is permitted for HTTP 429/500/502/503/504 responses before any model
+stream starts, only when Retry-After is absent or at most two seconds. Permanent
+HTTP errors, ambiguous network failures and interrupted streams are not retried.
+No duplicate partial answer is saved. Provider requests are not idempotent; an
+HTTP retry can still incur an additional provider charge. The overall timeout
+covers both attempts.
+
+Workers observability is enabled. Application failure events contain only an
+allowlist: event, a random support reference, bot ID, stage, error category,
+HTTP status, elapsed milliseconds and a validated provider request ID when supplied.
+They do not log question text, evidence, credentials, raw errors or provider bodies.
+Configure Cloudflare log access and retention according to your service policy.
+Cloudflare's own invocation logs are separate from these application events.
+
+After deployment, monitor failures with:
+
+```bash
+npx wrangler tail bric-bots --format json
+```
+
+In a new conversation for each case, reproduce the reported questions:
+
+- “What is cheapest?” after describing what service is being compared.
+- “Can you perform spatial transcriptomics?” in the Single Cell assistant.
+- “Which cell sorter should I use if I want to purify GFP expressing cells?” in Flow.
+
+Record the displayed support reference and match it to `chat_failure` in the logs.
+`timeout` means the application deadline was reached; `upstream_http` identifies
+a provider HTTP failure; `upstream_stream`/`stream_interrupted` identify an incomplete
+final stream; `network` is a transport problem. `internal` requires investigating
+Worker/storage/platform logs. A missing-document question should produce a useful
+clarification or uncertainty statement, not an infrastructure error.
+Historical generic errors cannot be attributed to a specific cause without logs.
+Offline tests use simulated provider responses; production accuracy and latency
+must be checked with the deployed service and representative questions.

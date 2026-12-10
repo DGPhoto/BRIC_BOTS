@@ -7,7 +7,8 @@ import type {Env,Context} from '../src/types';
 test('inspection, final response and lock use consistent expanded budgets',async()=>{
   const settings=generationSettings({} as Env);
   assert.equal(settings.reasoningEffort,'high');
-  assert.equal(settings.inspectionMaxOutputTokens,12000);
+  assert.equal(settings.inspectionMaxOutputTokens,4000);
+  assert.equal(settings.inspectionReasoningEffort,'low');
   assert.equal(settings.answerMaxOutputTokens,25000);
   assert.equal(settings.timeoutMs,300000);
   assert.equal(settings.leaseMs,360000);

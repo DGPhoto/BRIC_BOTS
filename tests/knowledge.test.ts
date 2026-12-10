@@ -4,7 +4,7 @@ import {runKnowledgeTool} from '../src/knowledge';
 import {answer} from '../src/model';
 import type {Bot,Env,Item} from '../src/types';
 const bot={id:'test',instructions:'Use documents.',chunks:[
-  {source:'guide.txt — document',text:'An example uses general.'},
+  {source:'guide.txt — document',text:'An example uses general.'+'x'.repeat(110000)},
   ...Array.from({length:7},(_,i)=>({source:'cluster.conf — document',text:'PartitionName=partition'+i})),
 ]} as Bot;
 const env={OPENAI_API_KEY:'fake',OPENAI_MODEL:'test'} as Env;
@@ -59,8 +59,8 @@ test('model can list, search again, and read a source; outputs and encrypted rea
     assert.equal(last.tool_choice,'none');
     assert.equal(last.reasoning.effort,'high');
     assert.equal(last.max_output_tokens,25000);
-    assert.equal(requests[0].reasoning.effort,'high');
-    assert.equal(requests[0].max_output_tokens,12000);
+    assert.equal(requests[0].reasoning.effort,'low');
+    assert.equal(requests[0].max_output_tokens,4000);
     assert.equal(last.store,false);
     assert.ok(last.input.some((i:any)=>i.encrypted_content==='opaque'));
     const results=last.input.filter((i:any)=>i.type==='function_call_output');
@@ -70,11 +70,19 @@ test('model can list, search again, and read a source; outputs and encrypted rea
     assert.ok(requests.every(r=>!r.previous_response_id));
   } finally {globalThis.fetch=original}
 });
-test('incomplete inspection fails before any final answer is generated',async()=>{
+test('incomplete inspection answers from verified context with explicit coverage warning',async()=>{
   const original=globalThis.fetch;
-  globalThis.fetch=async()=>Response.json({status:'incomplete',output:[]});
+  const requests:any[]=[];
+  globalThis.fetch=async(_url,init)=>{
+    const request=JSON.parse(String(init?.body));requests.push(request);
+    return request.stream?finalStream():Response.json({status:'incomplete',output:[]});
+  };
   try {
-    await assert.rejects(async()=>{for await(const _ of answer(env,bot,history,[],new AbortController().signal)){}},/did not complete/);
+    let text='';for await(const delta of answer(env,bot,history,[],new AbortController().signal))text+=delta;
+    assert.equal(text,'Verified partitions.');
+    assert.equal(requests.length,2);
+    assert.match(requests[1].instructions,/last inspection was incomplete/);
+    assert.equal(requests[1].input.length,1); // Do not replay incomplete tool calls or reasoning.
   } finally {globalThis.fetch=original}
 });
 test('tool loops stop at their round limit and final failures are propagated',async()=>{
@@ -87,7 +95,69 @@ test('tool loops stop at their round limit and final failures are propagated',as
     return Response.json({status:'completed',output:[tool('call'+requests,'list_documents',{offset:0})]});
   };
   try {
-    await assert.rejects(async()=>{for await(const _ of answer(env,bot,history,[],new AbortController().signal)){}},/did not complete/);
+    await assert.rejects(async()=>{for await(const _ of answer(env,bot,history,[],new AbortController().signal)){}},/upstream_stream/);
     assert.equal(requests,5);
+  } finally {globalThis.fetch=original}
+});
+
+
+test('complete collections answer without redundant inspection and keep high final reasoning',async()=>{
+  const original=globalThis.fetch,requests:any[]=[];
+  globalThis.fetch=async(_url,init)=>{
+    const request=JSON.parse(String(init?.body));requests.push(request);return finalStream();
+  };
+  try {
+    const small={...bot,chunks:bot.chunks.slice(1)};
+    for await(const _ of answer(env,small,history,small.chunks,new AbortController().signal)){}
+    assert.equal(requests.length,1);
+    assert.equal(requests[0].stream,true);
+    assert.equal(requests[0].reasoning.effort,'high');
+    assert.match(requests[0].instructions,/Do not show internal filenames/);
+    assert.match(requests[0].instructions,/public URL/);
+    assert.match(requests[0].instructions,/partition6/);
+  } finally {globalThis.fetch=original}
+});
+
+test('temporary HTTP failures retry once before streaming, permanent failures never retry',async()=>{
+  const original=globalThis.fetch;
+  const small={...bot,chunks:bot.chunks.slice(1)};
+  try {
+    let calls=0;
+    globalThis.fetch=async()=>++calls===1?new Response('',{status:503,headers:{'retry-after':'0'}}):finalStream();
+    for await(const _ of answer(env,small,history,[],new AbortController().signal)){}
+    assert.equal(calls,2);
+    calls=0;
+    globalThis.fetch=async()=>{calls++;return new Response('private provider error',{status:400});};
+    await assert.rejects(async()=>{for await(const _ of answer(env,small,history,[],new AbortController().signal)){}},/upstream_http/);
+    assert.equal(calls,1);
+    calls=0;
+    globalThis.fetch=async()=>{calls++;return new Response('',{status:429,headers:{'retry-after':'0'}});};
+    await assert.rejects(async()=>{for await(const _ of answer(env,small,history,[],new AbortController().signal)){}},/upstream_http/);
+    assert.equal(calls,2);
+  } finally {globalThis.fetch=original}
+});
+
+
+test('retry backoff respects cancellation without sending another request',async()=>{
+  const original=globalThis.fetch,controller=new AbortController();let calls=0;
+  globalThis.fetch=async()=>{calls++;controller.abort();return new Response('',{status:503});};
+  try {
+    await assert.rejects(async()=>{for await(const _ of answer(env,{...bot,chunks:bot.chunks.slice(1)},history,[],controller.signal)){}},/abort/i);
+    assert.equal(calls,1);
+  } finally {globalThis.fetch=original}
+});
+
+test('broken response bodies become sanitized stream errors without retrying generation',async()=>{
+  const original=globalThis.fetch;let calls=0;
+  globalThis.fetch=async()=>{
+    calls++;let reads=0;
+    return new Response(new ReadableStream({pull(controller){
+      if(reads++===0)controller.enqueue(new TextEncoder().encode('data: {"type":"response.output_text.delta","delta":"partial"}\n\n'));
+      else controller.error(new Error('private upstream transport detail'));
+    }}));
+  };
+  try {
+    await assert.rejects(async()=>{for await(const _ of answer(env,{...bot,chunks:bot.chunks.slice(1)},history,[],new AbortController().signal)){}},/stream_interrupted/);
+    assert.equal(calls,1);
   } finally {globalThis.fetch=original}
 });
