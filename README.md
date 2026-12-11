@@ -267,7 +267,7 @@ Visitors open **[bots.brichpc.info](https://bots.brichpc.info)**, choose a chatb
 
 ## Reasoning and response budgets
 
-The current configuration keeps Astra at `high` reasoning effort for final answers, with a 25,000-token output limit and a five-minute overall timeout. Document inspection uses separate `low` reasoning and a 4,000-token limit per step; redundant inspection is skipped when the complete indexed knowledge base is already supplied. These are limits, not guaranteed usage or response times. Reasoning tokens count toward these budgets, and costs can increase. Administrators can tune them in `wrangler.jsonc`; see the [technical guide](docs/INSTALLATION.md#reasoning-effort-token-budgets-and-response-time). No document changes are required.
+The current configuration uses `gpt-6-luna` at `high` reasoning effort for final answers, with a 25,000-token output limit and a five-minute overall timeout. Document inspection uses separate `low` reasoning and a 4,000-token limit per step; redundant inspection is skipped when the complete indexed knowledge base is already supplied. These are limits, not guaranteed usage or response times. Reasoning tokens count toward these budgets, and costs can increase. Administrators can tune them in `wrangler.jsonc`; see the [technical guide](docs/INSTALLATION.md#reasoning-effort-token-budgets-and-response-time). No document changes are required.
 
 ## Knowledge-base references
 

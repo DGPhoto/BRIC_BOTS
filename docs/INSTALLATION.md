@@ -402,7 +402,7 @@ Adding documents is not a speed optimisation: keep authoritative local facts,
 remove obsolete duplicates and maintain each bot's separate index. Initial context
 and tool results are bounded as documented above. Bigger collections may require
 additional inspection; there is no measured production latency guarantee.
-The default final model and its high reasoning effort have not changed.
+The default model is now `gpt-6-luna` for the lower-cost comparison. Final-answer reasoning remains high; inspection remains low.
 
 One short retry is permitted for HTTP 429/500/502/503/504 responses before any model
 stream starts, only when Retry-After is absent or at most two seconds. Permanent
